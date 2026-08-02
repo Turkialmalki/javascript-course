@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript من الصفر</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="deck-footer"><span class="chip">JS</span> تعلم JavaScript الحديثة</div>
+
+<div class="reveal">
+  <div class="slides">
+
+  <section data-background-color="#FAFAF8" class="cover">
+    <div class="js-mark">JS</div>
+    <h1><span class="mark">JavaScript</span><br>من الصفر</h1>
+    <p class="subtitle">من أول سطر كود إلى بناء تطبيقات ويب تفاعلية</p>
+    <p style="font-family:var(--font-display);font-weight:800;font-size:.5em;color:var(--amber-deep);margin:.8rem 0 0;">مقدَّمة من <span class="mark">هاش بلس</span></p>
+    <div class="meta">
+      <span>المستوى: <b>مبتدئ</b></span>
+      <span>المدة: <b>ساعتان</b></span>
+      <span>4 أقسام · 12 درسًا</span>
+      <span>مشروع نهائي: <b>Movie Explorer</b></span>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">قبل أن نبدأ</span>
+    <h2>هذه ليست دورة <span class="mark">حفظ</span>… بل دورة بناء</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">معظم من يتعلّم البرمجة يتوقف عند <b>«أعرف الأوامر لكن لا أعرف متى أستخدمها»</b>. في هذه الدورة نعالج هذه الفجوة تحديدًا: كل مفهوم مربوط بـ<b>لماذا</b> و<b>متى</b> ومثال من مشروع حقيقي.</p>
+      </div>
+      <div>
+        <ul class="reasons">
+          <li><span class="b">١</span><span><b>نتعلّم بالبناء:</b> أربعة مشاريع كاملة، لا تمارين معزولة.</span></li>
+          <li><span class="b">٢</span><span><b>نفهم العقل قبل اليد:</b> كيف يفكّر المتصفح، لا مجرد صياغة الأوامر.</span></li>
+          <li><span class="b">٣</span><span><b>عادات المحترفين:</b> أفضل الممارسات والأخطاء الشائعة في كل درس.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ماذا ستبني بيديك؟</span>
+    <h2>أربعة مشاريع… ترتقي معك</h2>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="num">1</span><p><strong>حاسبة العمر</strong> — متغيّرات، أنواع بيانات، وتفاعل بسيط مع المستخدم.</p></div>
+      <div class="obj-item"><span class="num">2</span><p><strong>قائمة التسوّق</strong> — شروط، حلقات، دوال، ومعالجة مصفوفات.</p></div>
+      <div class="obj-item"><span class="num">3</span><p><strong>Todo App</strong> — DOM، وأحداث، ونماذج، وتخزين محلي دائم.</p></div>
+      <div class="obj-item"><span class="num">4</span><p><strong>Movie Explorer</strong> — Fetch API، بيانات حقيقية، وتطبيق احترافي كامل.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">خريطة الرحلة</span>
+    <h2>من أين نبدأ… وإلى أين نصل؟</h2>
+    <div class="mini-flow">
+      <span class="node y">01 · الأساسيات</span><span class="ar">←</span>
+      <span class="node">02 · منطق البرمجة</span><span class="ar">←</span>
+      <span class="node">03 · التعامل مع الويب</span><span class="ar">←</span>
+      <span class="node d">04 · JS الحديثة</span>
+    </div>
+    <p class="lead" style="margin:1.4rem auto 0;text-align:center;max-width:42ch;">كل قسم يبني على ما قبله. لن ننتقل إلى مفهوم جديد قبل أن يثبت السابق بمشروع عملي تراه يعمل أمامك.</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">كيف تستفيد أقصى استفادة؟</span>
+    <h2>القاعدة الذهبية: <span class="mark">اكتب الكود بنفسك</span></h2>
+    <div class="callout-stack">
+      <div class="callout tip"><span class="cico">⌨️</span><p class="ctitle">لا تكتفِ بالمشاهدة</p><p class="cbody">أوقف الشريحة، افتح المحرّر، واكتب كل مثال بيدك. الفهم يأتي من الأصابع لا من العيون.</p></div>
+      <div class="callout best"><span class="cico">🔁</span><p class="ctitle">اكسر الكود عمدًا</p><p class="cbody">احذف سطرًا وشاهد الخطأ. رؤية رسائل الأخطاء مبكرًا هي أسرع طريق للاحتراف.</p></div>
+      <div class="callout did"><span class="cico">🧭</span><p class="ctitle">تنقّل بسهولة</p><p class="cbody">الأسهم للتنقل، <code>F</code> لملء الشاشة، <code>O</code> لنظرة شاملة على كل الشرائح.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================  القسم 1 — الأساسيات  =================== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">01 / 04</div>
+    <h1>بداية <span style="color:var(--js-yellow)">الرحلة</span></h1>
+    <p class="sect-sub">الأساسيات التي يقف عليها كل ما سيأتي بعدها</p>
+    <div class="lessons"><span>1 · لماذا JavaScript؟</span><span>2 · إعداد بيئة العمل</span><span>3 · المتغيّرات والأنواع</span></div>
+  </section>
+
+  <!-- ---------- Lesson 1.1 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 1 · الدرس 1</div>
+    <h1>لماذا نتعلّم <span class="mark">JavaScript</span>؟</h1>
+    <div class="rule"></div>
+  </section>
+
+  <!-- story intro -->
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>تخيّل صفحة… لا تتحرّك</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">في التسعينيات كانت صفحات الويب مجرد <b>ورق معلّق على جدار</b>: نصوص وصور ثابتة. لا زر يستجيب، لا قائمة تنسدل، لا رسالة «أهلاً بك». كان الويب <b>يُقرأ فقط</b>.<br><br>ثم جاءت JavaScript لتقول: ماذا لو تفاعلت الصفحة مع المستخدم؟ ماذا لو <b>ردّت</b>؟</p>
+      </div>
+      <div>
+        <div class="callout did"><span class="cico">💡</span><p class="ctitle">فكرة أساسية</p><p class="cbody">HTML هو <b>الهيكل</b>، وCSS هو <b>المظهر</b>، وJavaScript هي <b>السلوك والحياة</b>. الثلاثة معًا يصنعون كل موقع تستخدمه اليوم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- why this lesson + what we'll build -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">لماذا هذا الدرس؟</span>
+    <h2>قبل الأمر… افهم <span class="mark">الغرض</span></h2>
+    <ul class="reasons">
+      <li><span class="b">؟</span><span><b>لماذا نتعلمه:</b> JavaScript هي اللغة الوحيدة التي يفهمها المتصفح مباشرة — بوابتك لأي واجهة تفاعلية.</span></li>
+      <li><span class="b">↗</span><span><b>إلى أين يأخذك:</b> نفس اللغة تعمل الآن في الخادم (Node.js)، والموبايل (React Native)، وحتى تطبيقات سطح المكتب.</span></li>
+      <li><span class="b">🏗</span><span><b>ماذا سنبني في هذا القسم:</b> «حاسبة العمر» — أول تطبيق يأخذ مدخلاً من المستخدم ويردّ بنتيجة.</span></li>
+    </ul>
+  </section>
+
+  <!-- concept: what is JS + timeline -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تعريف بسيط</span>
+    <h2>ما هي JavaScript فعلاً؟</h2>
+    <p class="lead" style="max-width:44ch;">لغة برمجة تعمل <span class="hl">داخل المتصفح</span> لتجعل الصفحات تتفاعل: تستجيب للنقر، تتحقق من النماذج، تجلب بيانات من الإنترنت، وتحدّث المحتوى دون إعادة تحميل الصفحة.</p>
+    <div class="diagram-wrap" style="margin-top:1rem;">
+      <svg viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="الخط الزمني">
+        <line x1="40" y1="60" x2="860" y2="60" stroke="#111" stroke-width="3"/>
+        <g font-family="JetBrains Mono" font-weight="700">
+          <circle cx="90" cy="60" r="8" fill="#F7DF1E" stroke="#111" stroke-width="2.5"/><text x="90" y="40" text-anchor="middle" class="dg-tm" font-size="14">1995</text><text x="90" y="90" text-anchor="middle" class="dg-tm" font-size="11">وُلدت JS</text>
+          <circle cx="290" cy="60" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="290" y="40" text-anchor="middle" class="dg-tm" font-size="14">2009</text><text x="290" y="90" text-anchor="middle" class="dg-tm" font-size="11">Node.js</text>
+          <circle cx="500" cy="60" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="500" y="40" text-anchor="middle" class="dg-tm" font-size="14">2015</text><text x="500" y="90" text-anchor="middle" class="dg-tm" font-size="11">ES6 الحديثة</text>
+          <circle cx="710" cy="60" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="710" y="40" text-anchor="middle" class="dg-tm" font-size="14">اليوم</text><text x="710" y="90" text-anchor="middle" class="dg-tm" font-size="11">كل مكان</text>
+          <circle cx="850" cy="60" r="8" fill="#F7DF1E" stroke="#111" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="callout did" style="margin-top:.8rem;"><span class="cico">🤯</span><p class="ctitle">هل تعلم؟</p><p class="cbody">كُتبت النسخة الأولى من JavaScript في <b>10 أيام فقط</b> عام 1995. ورغم اسمها، لا علاقة لها بلغة Java — الاسم كان قرارًا تسويقيًا!</p></div>
+  </section>
+
+  <!-- Browser Architecture diagram (requested) -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تحت الغطاء</span>
+    <h2>كيف يشغّل المتصفح كودك؟</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="بنية المتصفح">
+        <defs><marker id="arrBrowser" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#A67C00"/></marker></defs>
+        <rect x="30" y="20" width="840" height="300" rx="18" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <text x="450" y="52" text-anchor="middle" class="dg-t" font-size="18">المتصفح (Browser)</text>
+        <!-- rendering engine -->
+        <rect x="60" y="80" width="360" height="210" rx="14" class="dg-box"/>
+        <text x="240" y="108" text-anchor="middle" class="dg-t" font-size="15">محرّك العرض (Rendering)</text>
+        <rect x="90" y="130" width="140" height="50" rx="8" class="dg-box-y"/><text x="160" y="160" text-anchor="middle" class="dg-tm" font-size="13">HTML → DOM</text>
+        <rect x="250" y="130" width="140" height="50" rx="8" class="dg-box-y"/><text x="320" y="160" text-anchor="middle" class="dg-tm" font-size="13">CSS → Style</text>
+        <rect x="90" y="200" width="300" height="60" rx="8" class="dg-box"/><text x="240" y="228" text-anchor="middle" class="dg-tm" font-size="13">يرسم الصفحة على الشاشة</text><text x="240" y="248" text-anchor="middle" class="dg-tm" font-size="11">Layout + Paint</text>
+        <!-- JS engine -->
+        <rect x="480" y="80" width="360" height="210" rx="14" class="dg-box-d"/>
+        <text x="660" y="108" text-anchor="middle" class="dg-t-w" font-size="15">محرّك JavaScript (V8)</text>
+        <rect x="510" y="130" width="140" height="50" rx="8" fill="#F7DF1E"/><text x="580" y="160" text-anchor="middle" class="dg-tm" font-size="13">Call Stack</text>
+        <rect x="670" y="130" width="140" height="50" rx="8" fill="#F7DF1E"/><text x="740" y="160" text-anchor="middle" class="dg-tm" font-size="13">Memory Heap</text>
+        <rect x="510" y="200" width="300" height="60" rx="8" fill="#2a2b31"/><text x="660" y="228" text-anchor="middle" class="dg-t-w" font-size="13">يقرأ كودك وينفّذه سطرًا بسطر</text><text x="660" y="248" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="11">parse → compile → run</text>
+        <line x1="420" y1="185" x2="475" y2="185" class="dg-arrow-y" marker-end="url(#arrBrowser)"/>
+        <line x1="475" y1="215" x2="420" y2="215" class="dg-arrow-y" marker-end="url(#arrBrowser)"/>
+      </svg>
+    </div>
+    <p class="lead" style="text-align:center;max-width:48ch;margin:.6rem auto 0;">محرّك العرض يبني الصفحة، ومحرّك JavaScript ينفّذ كودك ويعدّل تلك الصفحة لحظيًا. هنا تحدث «الحياة».</p>
+  </section>
+
+  <!-- where JS runs -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">أين تعمل اليوم؟</span>
+    <h2>لغة واحدة… بيئات متعددة</h2>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="num">🌐</span><p><strong>المتصفح</strong> — الواجهات التفاعلية (هدف هذه الدورة).</p></div>
+      <div class="obj-item"><span class="num">🖥️</span><p><strong>الخادم</strong> — عبر Node.js لبناء الـ APIs وقواعد البيانات.</p></div>
+      <div class="obj-item"><span class="num">📱</span><p><strong>الموبايل</strong> — تطبيقات iOS/Android بـ React Native.</p></div>
+      <div class="obj-item"><span class="num">🖱️</span><p><strong>سطح المكتب</strong> — تطبيقات مثل VS Code وSlack بـ Electron.</p></div>
+    </div>
+  </section>
+
+  <!-- companies -->
+  <section data-background-color="#FAFAF8">
+    <h2>كيف تستخدمها <span class="mark">الشركات</span>؟</h2>
+    <div class="callout-stack">
+      <div class="callout company"><span class="cico">🏢</span><p class="ctitle">في الواجهة (Frontend)</p><p class="cbody">فيسبوك، نتفليكس، وسبوتيفاي تُبنى واجهاتها بأطر مبنية على JavaScript مثل React لإدارة واجهات معقّدة تتحدّث لحظيًا.</p></div>
+      <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">لماذا يهمّك هذا الآن؟</p><p class="cbody">كل ما ستتعلمه هنا (المتغيّرات، الدوال، المصفوفات، الأحداث) هو <b>حجر الأساس</b> لـ React. من يتقن JS الأساسية يتعلّم React بسهولة.</p></div>
+    </div>
+  </section>
+
+  <!-- quiz 1 (part 1) -->
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ما الدور الأساسي لـ JavaScript في صفحة الويب؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>تنسيق الألوان</div><div class="opt" data-correct="true"><span class="key">ب</span>إضافة السلوك والتفاعل</div><div class="opt"><span class="key">ج</span>بناء الهيكل فقط</div><div class="opt"><span class="key">د</span>تخزين الصور</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>أيّ ثلاثي يُبنى منه أي موقع؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>Python · SQL · JS</div><div class="opt" data-correct="true"><span class="key">ب</span>HTML · CSS · JS</div><div class="opt"><span class="key">ج</span>Java · C · JS</div><div class="opt"><span class="key">د</span>HTML · PHP · Ruby</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>ما الذي يشغّل كود JavaScript داخل المتصفح؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>نظام التشغيل</div><div class="opt"><span class="key">ب</span>محرّك العرض</div><div class="opt" data-correct="true"><span class="key">ج</span>محرّك JS (مثل V8)</div><div class="opt"><span class="key">د</span>الخادم</div></div>
+    </div>
+  </section>
+
+  <!-- quiz 1 (part 2) -->
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما البيئة التي تشغّل JavaScript خارج المتصفح؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>Node.js</div><div class="opt"><span class="key">ب</span>MySQL</div><div class="opt"><span class="key">ج</span>Photoshop</div><div class="opt"><span class="key">د</span>Excel</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>أيّ عبارة صحيحة عن JavaScript وJava؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>هما نفس اللغة</div><div class="opt" data-correct="true"><span class="key">ب</span>لغتان مختلفتان تمامًا</div><div class="opt"><span class="key">ج</span>Java نسخة أحدث</div><div class="opt"><span class="key">د</span>JS مكتبة داخل Java</div></div>
+    </div>
+    <div class="note info" style="margin-top:1rem;"><span class="ic">👆</span><div>اضغط على أي إجابة لترى مباشرة إن كانت صحيحة أم خاطئة — ثم راجع الحلول في الشريحة التالية.</div></div>
+  </section>
+
+  <!-- answers -->
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 1</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — إضافة السلوك والتفاعل.</b> <span class="exp">HTML للهيكل وCSS للمظهر، أما JS فتضيف الحياة والاستجابة.</span></div>
+    <div class="ans-item"><b>2) ب — HTML · CSS · JS.</b> <span class="exp">الثلاثي الأساسي لكل صفحة ويب دون استثناء.</span></div>
+    <div class="ans-item"><b>3) ج — محرّك JS مثل V8.</b> <span class="exp">V8 (في Chrome) يقرأ كودك وينفّذه؛ نفسه يشغّل Node.js.</span></div>
+    <div class="ans-item"><b>4) أ — Node.js.</b> <span class="exp">أخرج JavaScript من المتصفح إلى الخادم عام 2009.</span></div>
+    <div class="ans-item"><b>5) ب — لغتان مختلفتان.</b> <span class="exp">التشابه في الاسم تسويقي فقط.</span></div>
+  </section>
+
+  <!-- challenge + github -->
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>اكتب أول رسالة لك</h3>
+      <p class="desc">افتح Console في متصفحك (سنتعلم كيف في الدرس القادم) وجرّب:</p>
+      <ul><li>اطبع اسمك باستخدام <code style="color:#F7DF1E">console.log</code></li><li>احسب <code style="color:#F7DF1E">2025 - سنة ميلادك</code></li><li>لاحظ كيف نفّذ المتصفح كودك فورًا</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/01-intro/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/01-intro/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/01-intro/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>developer.mozilla.org/JavaScript</p></div></div>
+    </div>
+  </section>
+
+  <!-- summary + next -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> JavaScript تضيف السلوك والتفاعل إلى الصفحة</li>
+      <li><span class="ck">✓</span> HTML + CSS + JS = أي موقع على الويب</li>
+      <li><span class="ck">✓</span> محرّك JS داخل المتصفح ينفّذ كودك سطرًا بسطر</li>
+      <li><span class="ck">✓</span> اللغة نفسها تعمل في الخادم والموبايل وسطح المكتب</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.2rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>إعداد بيئة العمل الاحترافية</h4><p>سنجهّز المحرّر والأدوات، ونكتب أول كود حقيقي في الـ Console.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 1.2 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 1 · الدرس 2</div>
+    <h1>إعداد <span class="mark">بيئة العمل</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>النجّار لا يبدأ بلا عُدّة</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">قبل أن تكتب سطرًا واحدًا، تحتاج <b>ورشة</b> مرتّبة: محرّر ذكي يكمل الكود لك، ونافذة ترى فيها النتيجة فورًا. الإعداد الجيد يوفّر عليك ساعات من الإحباط لاحقًا.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🎯</span><p class="ctitle">هدف الدرس</p><p class="cbody">تجهيز <b>VS Code</b> + المتصفح، وكتابة أول كود حقيقي في الـ <b>Console</b>، وفهم كيف نرى النتائج ونصطاد الأخطاء.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">لماذا هذا الدرس؟</span>
+    <h2>الأدوات الثلاث الأساسية</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>المحرّر (VS Code):</b> مجاني وأشهر محرّر في العالم — يلوّن الكود، يُكمِله، وينبّهك للأخطاء قبل التشغيل.</span></li>
+      <li><span class="b">2</span><span><b>المتصفح (Chrome):</b> ليس فقط لتصفّح الويب، بل يحوي <b>أدوات مطوّرين</b> كاملة لتشغيل واختبار كودك.</span></li>
+      <li><span class="b">3</span><span><b>إضافة Live Server:</b> تشغّل صفحتك على خادم محلي وتحدّثها تلقائيًا مع كل حفظ.</span></li>
+    </ul>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">أول كود</span>
+    <h2>نافذة <span class="mark">Console</span>: مختبرك السريع</h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:34ch;">افتح Chrome، اضغط <b>F12</b>، واختر تبويب <b>Console</b>. هذه نافذة تنفّذ أي كود JavaScript فورًا — مثالية للتجربة والتعلّم قبل بناء ملفات كاملة.</p>
+        <div class="callout did" style="margin-top:.8rem;"><span class="cico">⌨️</span><p class="ctitle">اختصار مفيد</p><p class="cbody"><code>Ctrl + Shift + J</code> يفتح الـ Console مباشرة في Chrome.</p></div>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> console</p>
+        <pre><code class="language-javascript" data-trim>// جرّب هذه الأسطر واحدًا تلو الآخر
+console.log("مرحبًا بالعالم!");
+
+console.log(5 + 3);        // عمليات حسابية
+
+let name = "أحمد";
+console.log("أهلاً " + name);</code></pre>
+        <div class="console" style="margin-top:.5rem;"><span class="muted">&gt;</span> مرحبًا بالعالم!<br><span class="muted">&gt;</span> <span class="out">8</span><br><span class="muted">&gt;</span> أهلاً أحمد</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- live coding -->
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>أول ملف <span class="mark">HTML + JS</span></h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> index.html</p>
+        <pre><code class="language-html" data-trim>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1&gt;تطبيقي الأول&lt;/h1&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> script.js</p>
+        <pre><code class="language-javascript" data-trim>// هذا الملف يعمل تلقائيًا
+// عند فتح الصفحة
+console.log("الصفحة جاهزة!");
+
+alert("أهلاً بك في تطبيقي 👋");</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- line by line walkthrough -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>ماذا يفعل كل سطر؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">&lt;script src="script.js"&gt;</span><p class="ex"><b>يربط</b> ملف الجافاسكربت بالصفحة. نضعه قبل نهاية <code>body</code> ليعمل بعد تحميل المحتوى.</p></div>
+      <div class="row"><span class="ln">console.log("الصفحة جاهزة!")</span><p class="ex"><b>يطبع</b> رسالة في الـ Console — أداتك الأولى لمعرفة أن الكود يعمل ولتتبّع القيم.</p></div>
+      <div class="row"><span class="ln">alert("أهلاً بك...")</span><p class="ex"><b>يعرض</b> نافذة منبثقة للمستخدم. مفيدة للتجربة، لكن نتجنّبها في التطبيقات الحقيقية لأنها توقف الصفحة.</p></div>
+    </div>
+    <div class="think" style="margin-top:1rem;"><span class="qm">؟</span><span>ماذا يحدث لو وضعت وسم <code>&lt;script&gt;</code> في الأعلى قبل عناصر الصفحة؟ لماذا قد لا يجد الكود العناصر؟</span></div>
+  </section>
+
+  <!-- common mistakes -->
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء يقع فيها <span class="mark">كل مبتدئ</span></h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان ربط ملف JS</p><p class="cbody">تكتب كودًا رائعًا ولا يعمل… لأنك نسيت وسم <code>&lt;script src="..."&gt;</code>. تحقّق منه أولًا دائمًا.</p></div>
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">تجاهل الـ Console</p><p class="cbody">الأخطاء تظهر باللون الأحمر في الـ Console. المبتدئ يتجاهلها، والمحترف يقرؤها أولًا — فهي تخبرك بالسطر والسبب.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">أفضل ممارسة</p><p class="cbody">افتح الـ Console دائمًا أثناء العمل. اجعلها عادة، لا خطوة طارئة عند حدوث مشكلة.</p></div>
+    </div>
+  </section>
+
+  <!-- exercise -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تمرين أثناء الشرح</span>
+    <h2>جرّبها الآن ✍️</h2>
+    <div class="exercise">
+      <p class="xh">المطلوب</p>
+      أنشئ ملفَّي <code>index.html</code> و<code>script.js</code>، ثم اطبع في الـ Console:
+      <ul class="bullets tight" style="margin-top:.6rem;">
+        <li>اسمك الكامل</li>
+        <li>ناتج <code>10 * 12</code></li>
+        <li>رسالة ترحيب تجمع نصًّا مع رقم</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- quiz 2 part 1 -->
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>أي أمر يطبع رسالة في الـ Console؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>print()</div><div class="opt" data-correct="true"><span class="key">ب</span>console.log()</div><div class="opt"><span class="key">ج</span>echo()</div><div class="opt"><span class="key">د</span>show()</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>أين نضع وسم <code>&lt;script&gt;</code> عادةً؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>قبل نهاية body</div><div class="opt"><span class="key">ب</span>داخل head فقط</div><div class="opt"><span class="key">ج</span>خارج html</div><div class="opt"><span class="key">د</span>لا يهم أبدًا</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>ما اختصار فتح أدوات المطوّرين في Chrome؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>F12</div><div class="opt"><span class="key">ب</span>Ctrl+S</div><div class="opt"><span class="key">ج</span>Alt+F4</div><div class="opt"><span class="key">د</span>Ctrl+P</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما فائدة إضافة Live Server؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>تلوّن الكود</div><div class="opt" data-correct="true"><span class="key">ب</span>تحدّث الصفحة تلقائيًا مع كل حفظ</div><div class="opt"><span class="key">ج</span>ترفع الموقع للإنترنت</div><div class="opt"><span class="key">د</span>تكتب الكود بدلك</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>لماذا نتجنّب <code>alert()</code> في التطبيقات الحقيقية؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>لأنها بطيئة الكتابة</div><div class="opt" data-correct="true"><span class="key">ب</span>لأنها توقف الصفحة وتزعج المستخدم</div><div class="opt"><span class="key">ج</span>لأنها لا تعمل في Chrome</div><div class="opt"><span class="key">د</span>لأنها محذوفة من اللغة</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 2</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — console.log().</b> <span class="exp">الأداة الأساسية لطباعة القيم وتتبّع الكود.</span></div>
+    <div class="ans-item"><b>2) أ — قبل نهاية body.</b> <span class="exp">ليُحمّل بعد عناصر الصفحة فيجدها جاهزة.</span></div>
+    <div class="ans-item"><b>3) أ — F12.</b> <span class="exp">تفتح لوحة أدوات المطوّرين بما فيها الـ Console.</span></div>
+    <div class="ans-item"><b>4) ب — تحديث تلقائي مع الحفظ.</b> <span class="exp">توفّر إعادة التحميل اليدوي وتسرّع التطوير.</span></div>
+    <div class="ans-item"><b>5) ب — توقف الصفحة وتزعج المستخدم.</b> <span class="exp">نستخدم واجهات ألطف لعرض الرسائل لاحقًا.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>بطاقة تعريف في الـ Console</h3>
+      <p class="desc">اطبع بطاقة تعريف بك مكوّنة من عدة أسطر:</p>
+      <ul><li>الاسم · المدينة · اللغة المفضّلة</li><li>استخدم عدة استدعاءات <code style="color:#F7DF1E">console.log</code></li><li>أضف سطرًا يحسب عمرك تلقائيًا</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/02-setup/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/02-setup/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/02-setup/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>code.visualstudio.com/docs</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> VS Code + Chrome + Live Server = ورشتنا</li>
+      <li><span class="ck">✓</span> الـ Console مختبر سريع لتجربة الكود</li>
+      <li><span class="ck">✓</span> نربط JS بالصفحة عبر <code>&lt;script src&gt;</code></li>
+      <li><span class="ck">✓</span> نقرأ رسائل الأخطاء بدل تجاهلها</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.2rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>المتغيّرات وأنواع البيانات</h4><p>أهم درس في الأساسيات — سنفهم كيف نخزّن البيانات ونتعامل معها، ونبني حاسبة العمر.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 1.3 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 1 · الدرس 3</div>
+    <h1>المتغيّرات و<span class="mark">أنواع البيانات</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>البرنامج بلا متغيّرات… ذاكرة بلا رفوف</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">تخيّل مطبخًا بلا علب أو أرفف: كل شيء مبعثر على الأرض. المتغيّرات هي <b>العلب المُعنونة</b> التي نضع فيها بياناتنا لنجدها ونستخدمها لاحقًا. بلا متغيّرات، لا يستطيع البرنامج أن يتذكّر أي شيء.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">📦</span><p class="ctitle">تشبيه بسيط</p><p class="cbody">المتغيّر = صندوق له <b>اسم</b> (label) و<b>محتوى</b> (value). تكتب الاسم فيعطيك المحتوى.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">لماذا نستخدمها؟</span>
+    <h2>ثلاثة أسباب لا غنى عنها</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>التذكّر:</b> نحفظ اسم المستخدم أو نتيجة عملية لنعيد استخدامها بدل حسابها مرارًا.</span></li>
+      <li><span class="b">2</span><span><b>الوضوح:</b> <code>totalPrice</code> أوضح بكثير من رقم غامض متكرّر في الكود.</span></li>
+      <li><span class="b">3</span><span><b>التغيير في مكان واحد:</b> تعدّل القيمة مرة، فينعكس الأثر في كل مكان استُخدمت فيه.</span></li>
+    </ul>
+    <div class="mini-flow" style="margin-top:1rem;">
+      <span class="node">قيمة</span><span class="ar">→</span><span class="node y">صندوق باسم</span><span class="ar">→</span><span class="node d">نستدعيه وقت الحاجة</span>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مثال من الحياة + كود</span>
+    <h2>من الفكرة إلى الكود</h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:32ch;">في متجر: <span class="hl">سعر المنتج</span> قد يتغيّر (خصم)، لكن <span class="hl">اسم المتجر</span> ثابت لا يتغيّر. لكلٍّ منهما أداة مناسبة في JavaScript.</p>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> variables.js</p>
+        <pre><code class="language-javascript" data-trim>// قيمة قد تتغيّر → let
+let price = 100;
+price = 80;          // خصم — مسموح
+
+// قيمة ثابتة → const
+const storeName = "متجري";
+// storeName = "آخر";  // ❌ خطأ! ممنوع
+
+console.log(storeName, price); // متجري 80</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- let vs const vs var — OLD vs NEW -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">القرار الأهم</span>
+    <h2>متى <span class="mark">let</span> ومتى <span class="mark">const</span>؟</h2>
+    <div class="compare">
+      <div class="col new">
+        <div class="hd">const — الخيار الافتراضي</div>
+        <div class="bd">
+          استخدمه لكل قيمة <b>لن يُعاد تعيينها</b>.
+          <ul>
+            <li>أوضح للقارئ: «هذه لن تتغيّر»</li>
+            <li>يمنع تعديلًا غير مقصود</li>
+            <li>يغطّي أغلب حالاتك اليومية</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col new" style="border-color:#c9a800;">
+        <div class="hd" style="background:#A67C00;">let — عند الحاجة للتغيير</div>
+        <div class="bd">
+          استخدمه فقط حين <b>ستتغيّر القيمة</b> فعلاً.
+          <ul style="list-style:none;">
+            <li style="color:#A67C00;">عدّاد يزيد في حلقة</li>
+            <li style="color:#A67C00;">مجموع يتراكم</li>
+            <li style="color:#A67C00;">حالة تتبدّل (مفتوح/مغلق)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="callout best" style="margin-top:.9rem;"><span class="cico">🧠</span><p class="ctitle">قاعدة المحترفين</p><p class="cbody">ابدأ دائمًا بـ <code>const</code>. إن أجبرك الكود على إعادة التعيين، حوّلها إلى <code>let</code>. هكذا يبقى كودك أكثر أمانًا ووضوحًا.</p></div>
+  </section>
+
+  <!-- why not var -->
+  <section data-background-color="#FAFAF8">
+    <h2>لماذا لا نستخدم <span class="mark">var</span> في المشاريع الحديثة؟</h2>
+    <div class="compare">
+      <div class="col old">
+        <div class="hd">var — الطريقة القديمة (قبل 2015)</div>
+        <div class="bd">
+          <ul>
+            <li>نطاقها «دالة» لا «كتلة» — تتسرّب خارج <code>if</code> و<code>for</code></li>
+            <li>تسمح بإعادة الإعلان عنها فتُخفي أخطاء</li>
+            <li>ترفع الإعلان للأعلى (hoisting) بسلوك مربك</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col new">
+        <div class="hd">let / const — الطريقة الحديثة</div>
+        <div class="bd">
+          <ul>
+            <li>نطاق «كتلة» منضبط داخل <code>{ }</code></li>
+            <li>تمنع إعادة الإعلان غير المقصودة</li>
+            <li>سلوك متوقّع وواضح</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="callout did" style="margin-top:.9rem;"><span class="cico">📜</span><p class="ctitle">هل تعلم؟</p><p class="cbody">قبل عام 2015 كانت <code>var</code> الخيار الوحيد. أضافت ES6 كلمتَي <code>let</code> و<code>const</code> لحل مشاكلها — ومنذ ذلك الحين نادرًا ما ترى <code>var</code> في كود حديث.</p></div>
+  </section>
+
+  <!-- data types -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">أنواع البيانات</span>
+    <h2>ما الذي يمكن أن نخزّنه؟</h2>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="num">Aa</span><p><strong>String</strong> — نص بين علامتَي اقتباس: <code>"أحمد"</code>. للأسماء والرسائل.</p></div>
+      <div class="obj-item"><span class="num">12</span><p><strong>Number</strong> — أرقام صحيحة أو عشرية: <code>25</code>، <code>3.5</code>. للحسابات.</p></div>
+      <div class="obj-item"><span class="num">✓✗</span><p><strong>Boolean</strong> — قيمة منطقية: <code>true</code> أو <code>false</code>. للقرارات.</p></div>
+      <div class="obj-item"><span class="num">∅</span><p><strong>null / undefined</strong> — «لا قيمة». null نضعها عمدًا، وundefined تعني «لم تُعيَّن بعد».</p></div>
+    </div>
+    <div class="callout tip" style="margin-top:.8rem;"><span class="cico">🔎</span><p class="ctitle">اعرف النوع بنفسك</p><p class="cbody">استخدم <code>typeof value</code> لمعرفة نوع أي قيمة. جرّب <code>typeof "hi"</code> و<code>typeof 5</code> في الـ Console.</p></div>
+  </section>
+
+  <!-- common mistakes -->
+  <section data-background-color="#FAFAF8">
+    <h2>أشهر الأخطاء مع <span class="mark">الأنواع</span></h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> gotchas.js</p>
+        <pre><code class="language-javascript" data-trim>"5" + 3     // "53"  ← دمج نصوص!
+"5" - 3     // 2     ← تحويل تلقائي
+
+5 == "5"    // true  ← يتجاهل النوع
+5 === "5"   // false ← يقارن النوع أيضًا
+
+typeof null // "object" ← خطأ تاريخي شهير</code></pre>
+      </div>
+      <div class="callout-stack">
+        <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">الجمع مع النصوص</p><p class="cbody"><code>+</code> مع نصّ يدمج بدل أن يجمع. تأكّد أن الأرقام أرقام فعلاً قبل الحساب.</p></div>
+        <div class="callout best"><span class="cico">✅</span><p class="ctitle">استخدم دائمًا <code>===</code></p><p class="cbody">المقارنة الثلاثية تقارن القيمة <b>والنوع</b>، فتتجنّب مفاجآت <code>==</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- react usage -->
+  <section data-background-color="#FAFAF8">
+    <h2>كيف يظهر هذا في <span class="mark">React</span>؟</h2>
+    <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">نفس المفهوم… بأدوات أقوى</p><p class="cbody">في React تُخزّن «حالة» الواجهة في متغيّرات عبر <code>useState</code>. القيمة الثابتة تبقى <code>const</code>، والقيمة المتغيّرة تُدار بآلية خاصة — لكن فهمك لـ let/const والأنواع هنا هو ما يجعل ذلك منطقيًا لاحقًا.</p></div>
+    <div class="callout company" style="margin-top:.8rem;"><span class="cico">🏢</span><p class="ctitle">في الشركات</p><p class="cbody">فرق التطوير تفرض قواعد (ESLint) تمنع <code>var</code> وتطلب <code>const</code> افتراضيًا — تمامًا كما نتعلّم هنا. أنت تتعلّم العادة الصحيحة من البداية.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="think"><span class="qm">؟</span><span>سؤال للتفكير: لو كتبت <code>const age = 25;</code> ثم حاولت <code>age = 26;</code> — ماذا سيحدث؟ ولماذا صمّمت اللغة هذا السلوك؟</span></div>
+  </section>
+
+  <!-- ===== PROJECT: Age Calculator ===== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">مشروع القسم 1</div>
+    <h1>🎂 <span style="color:var(--js-yellow)">حاسبة العمر</span></h1>
+    <p class="sect-sub">نجمع كل ما تعلّمناه: متغيّرات، أنواع، وعمليات — في تطبيق يتفاعل مع المستخدم</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ماذا سنبني؟</span>
+    <h2>الخطة قبل الكود</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>المُدخل:</b> نأخذ سنة ميلاد المستخدم.</span></li>
+      <li><span class="b">2</span><span><b>المعالجة:</b> نطرحها من السنة الحالية لحساب العمر.</span></li>
+      <li><span class="b">3</span><span><b>المُخرَج:</b> نعرض النتيجة في الصفحة برسالة واضحة.</span></li>
+    </ul>
+    <div class="mini-flow" style="margin-top:1rem;">
+      <span class="node y">Input</span><span class="ar">→</span><span class="node">Process</span><span class="ar">→</span><span class="node d">Output</span>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>كود المشروع كاملًا</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> index.html</p>
+        <pre><code class="language-html" data-trim>&lt;input id="year" type="number"
+       placeholder="سنة ميلادك"&gt;
+&lt;button id="calc"&gt;احسب عمري&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> script.js</p>
+        <pre><code class="language-javascript" data-trim>const button = document.getElementById("calc");
+const result = document.getElementById("result");
+
+button.addEventListener("click", () => {
+  const year = Number(
+    document.getElementById("year").value
+  );
+  const currentYear = new Date().getFullYear();
+  const age = currentYear - year;
+  result.textContent = `عمرك ${age} سنة 🎉`;
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>لماذا كتبنا كل سطر؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">getElementById("calc")</span><p class="ex"><b>نمسك</b> بالزر من الصفحة لنربط به فعلًا لاحقًا. بلا هذا السطر لا نعرف أي زر نقصد.</p></div>
+      <div class="row"><span class="ln">addEventListener("click", ...)</span><p class="ex"><b>ننتظر</b> نقرة المستخدم. الكود بالداخل لا يعمل إلا عند الضغط — لا قبله.</p></div>
+      <div class="row"><span class="ln">Number(... .value)</span><p class="ex"><b>نحوّل</b> النص القادم من الحقل إلى رقم. لو حذفناه لدمج <code>+</code> النصوص بدل الطرح!</p></div>
+      <div class="row"><span class="ln">new Date().getFullYear()</span><p class="ex"><b>نجلب</b> السنة الحالية تلقائيًا، فيبقى التطبيق صحيحًا كل عام دون تعديل.</p></div>
+      <div class="row"><span class="ln">result.textContent = `...`</span><p class="ex"><b>نعرض</b> النتيجة داخل الصفحة. القالب النصّي <code>${age}</code> يدمج المتغيّر مع النص بسهولة.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="callout mistake"><span class="cico">🐞</span><p class="ctitle">ماذا لو حذفنا <code>Number()</code>؟</p><p class="cbody">ستأتي القيمة كنصّ، فيتحوّل الطرح إلى نتائج غريبة أو <code>NaN</code> (ليس رقمًا). جرّب حذفه وشاهد الفرق بنفسك — هذه أفضل طريقة للفهم.</p></div>
+    <div class="callout best" style="margin-top:.8rem;"><span class="cico">✅</span><p class="ctitle">أفضل ممارسة</p><p class="cbody">تحقّق من المدخلات دائمًا: ماذا لو ترك المستخدم الحقل فارغًا أو أدخل سنة مستقبلية؟ التطبيق الاحترافي يعالج هذه الحالات.</p></div>
+  </section>
+
+  <!-- quiz 3 -->
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>أي كلمة نستخدمها لقيمة لن تتغيّر؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>let</div><div class="opt" data-correct="true"><span class="key">ب</span>const</div><div class="opt"><span class="key">ج</span>var</div><div class="opt"><span class="key">د</span>fixed</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما ناتج <code>"5" + 3</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>8</div><div class="opt" data-correct="true"><span class="key">ب</span>"53"</div><div class="opt"><span class="key">ج</span>خطأ</div><div class="opt"><span class="key">د</span>NaN</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>أيّ مقارنة تفحص القيمة والنوع معًا؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>==</div><div class="opt" data-correct="true"><span class="key">ب</span>===</div><div class="opt"><span class="key">ج</span>=</div><div class="opt"><span class="key">د</span>!=</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>لماذا نتجنّب <code>var</code> حديثًا؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>أبطأ في التنفيذ</div><div class="opt" data-correct="true"><span class="key">ب</span>نطاقها مربك وتسمح بأخطاء</div><div class="opt"><span class="key">ج</span>محذوفة من اللغة</div><div class="opt"><span class="key">د</span>لا تعمل في Chrome</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما نوع القيمة <code>true</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>String</div><div class="opt"><span class="key">ب</span>Number</div><div class="opt" data-correct="true"><span class="key">ج</span>Boolean</div><div class="opt"><span class="key">د</span>null</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 3</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — const.</b> <span class="exp">الخيار الافتراضي لكل قيمة ثابتة.</span></div>
+    <div class="ans-item"><b>2) ب — "53".</b> <span class="exp"><code>+</code> مع نصّ يدمج بدل أن يجمع.</span></div>
+    <div class="ans-item"><b>3) ب — ===.</b> <span class="exp">تقارن القيمة والنوع، فتتجنّب مفاجآت <code>==</code>.</span></div>
+    <div class="ans-item"><b>4) ب — نطاقها مربك.</b> <span class="exp">let/const أوضح وأأمن.</span></div>
+    <div class="ans-item"><b>5) ج — Boolean.</b> <span class="exp">قيمة منطقية للقرارات: true/false.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>طوّر حاسبة العمر</h3>
+      <p class="desc">أضف لمساتك الاحترافية على المشروع:</p>
+      <ul><li>تحقّق أن السنة صحيحة (ليست فارغة ولا مستقبلية)</li><li>اعرض رسالة خطأ لطيفة عند مدخل غير صالح</li><li>أضف حساب عدد الأيام التقريبي (العمر × 365)</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/03-variables/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/03-variables/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/03-variables/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/variables</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص القسم الأول</span>
+    <h2>أهم النقاط</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> المتغيّرات صناديق مُعنونة تحفظ بياناتنا</li>
+      <li><span class="ck">✓</span> const افتراضيًا، وlet عند الحاجة للتغيير، وتجنّب var</li>
+      <li><span class="ck">✓</span> الأنواع: String · Number · Boolean · null/undefined</li>
+      <li><span class="ck">✓</span> === أأمن من ==، وانتبه لدمج النصوص مع +</li>
+      <li><span class="ck">✓</span> بنينا حاسبة العمر: Input → Process → Output</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">القسم القادم</span><h4>منطق البرمجة: الشروط والحلقات والدوال</h4><p>ننتقل من «تخزين» البيانات إلى «اتخاذ القرارات» و«تكرار المهام» — قلب أي برنامج.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================  القسم 2 — منطق البرمجة  =================== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">02 / 04</div>
+    <h1>منطق <span style="color:var(--js-yellow)">البرمجة</span></h1>
+    <p class="sect-sub">القرارات، التكرار، والدوال — حيث يبدأ برنامجك بالتفكير</p>
+    <div class="lessons"><span>1 · الجُمل الشرطية</span><span>2 · الحلقات</span><span>3 · الدوال والكائنات</span></div>
+  </section>
+
+  <!-- ---------- Lesson 2.1 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 2 · الدرس 1</div>
+    <h1>الجُمل <span class="mark">الشرطية</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>كل قرار تتخذه… يتّخذه برنامجك</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">«إن كان الطقس ماطرًا، خذ المظلّة». عقلك يفعل هذا آلاف المرات يوميًا. الشروط في البرمجة هي نفس الفكرة تمامًا: <b>إن تحقّق شرط، افعل شيئًا؛ وإلا، افعل غيره.</b></p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🎯</span><p class="ctitle">ماذا سنبني نحوه؟</p><p class="cbody">منطق يقرّر: هل المستخدم بالغ؟ هل السلة فارغة؟ هل كلمة المرور قوية؟ — أساس كل تطبيق ذكي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">لماذا هذا الدرس؟</span>
+    <h2>بلا شروط… برنامج أعمى</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>التحقّق:</b> هل البيانات صحيحة قبل حفظها؟</span></li>
+      <li><span class="b">2</span><span><b>التخصيص:</b> عرض محتوى مختلف حسب حالة المستخدم.</span></li>
+      <li><span class="b">3</span><span><b>الأمان:</b> السماح أو المنع بناءً على صلاحيات.</span></li>
+    </ul>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">التركيب الأساسي</span>
+    <h2>if / else if / else</h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:30ch;">نفحص الشروط <span class="hl">من الأعلى للأسفل</span>، وينفّذ البرنامج <b>أول</b> شرط يتحقّق فقط، ثم يخرج. <code>else</code> هي «كل ما تبقّى».</p>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> grade.js</p>
+        <pre><code class="language-javascript" data-trim>const score = 82;
+
+if (score &gt;= 90) {
+  console.log("ممتاز");
+} else if (score &gt;= 75) {
+  console.log("جيد جدًا");   // ← هذا ينفّذ
+} else {
+  console.log("بحاجة لمراجعة");
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>كيف يفكّر البرنامج؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">if (score &gt;= 90)</span><p class="ex"><b>يفحص</b> الشرط الأول. 82 ليست ≥ 90، إذن يتجاهل هذه الكتلة وينتقل.</p></div>
+      <div class="row"><span class="ln">else if (score &gt;= 75)</span><p class="ex"><b>يفحص</b> البديل. 82 ≥ 75 ✓ — ينفّذ هذه الكتلة ويطبع «جيد جدًا».</p></div>
+      <div class="row"><span class="ln">else { ... }</span><p class="ex"><b>يُتجاهَل</b> تمامًا، لأن شرطًا سابقًا تحقّق. البرنامج يخرج بعد أول تطابق.</p></div>
+    </div>
+    <div class="think" style="margin-top:.9rem;"><span class="qm">؟</span><span>ماذا لو رتّبنا الشروط بشكل خاطئ ووضعنا <code>&gt;= 75</code> أولًا؟ هل سيصل رقم 95 إلى «ممتاز»؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">أدوات أخرى</span>
+    <h2>switch والعامل الثلاثي</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> switch.js</p>
+        <pre><code class="language-javascript" data-trim>switch (day) {
+  case "friday":
+    console.log("عطلة!");
+    break;
+  case "saturday":
+    console.log("عطلة!");
+    break;
+  default:
+    console.log("يوم عمل");
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> ternary.js</p>
+        <pre><code class="language-javascript" data-trim>// شرط قصير في سطر واحد
+const age = 20;
+
+const type = age &gt;= 18
+  ? "بالغ"
+  : "قاصر";
+
+console.log(type); // بالغ</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>متى أستخدم <span class="mark">أيّها</span>؟</h2>
+    <div class="callout-stack">
+      <div class="callout tip"><span class="cico">🔀</span><p class="ctitle">if / else</p><p class="cbody">للشروط المنطقية والمجالات (أكبر من، أصغر من، وتركيبات معقّدة).</p></div>
+      <div class="callout tip" style="border-right-color:#8b5cf6;"><span class="cico">📋</span><p class="ctitle">switch</p><p class="cbody">عند مقارنة <b>قيمة واحدة</b> بعدة احتمالات ثابتة — أوضح من سلسلة if طويلة.</p></div>
+      <div class="callout tip" style="border-right-color:#27ae60;"><span class="cico">⚡</span><p class="ctitle">العامل الثلاثي ؟:</p><p class="cbody">لقرار بسيط من احتمالين، خاصةً عند إسناد قيمة. لا تُبالغ في تعشيقه فيصعب قراءته.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء وأفضل ممارسات</h2>
+    <div class="split">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان break في switch</p><p class="cbody">بدونه، يتابع التنفيذ إلى الحالات التالية («fall-through») وتحصل على نتائج غير متوقّعة.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">استخدم === في الشروط</p><p class="cbody">قارن بالقيمة والنوع لتتجنّب التحويلات الضمنية، واجعل شروطك واضحة قابلة للقراءة.</p></div>
+    </div>
+    <div class="callout react" style="margin-top:.8rem;"><span class="cico">⚛️</span><p class="ctitle">في React</p><p class="cbody">العامل الثلاثي هو الأداة المفضّلة لعرض عنصر أو آخر داخل الواجهة (Conditional Rendering). ما تتعلمه الآن تستخدمه يوميًا هناك.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تمرين أثناء الشرح</span>
+    <h2>جرّبها الآن ✍️</h2>
+    <div class="exercise">
+      <p class="xh">المطلوب</p>
+      اكتب برنامجًا يستقبل درجة حرارة ويطبع:
+      <ul class="bullets tight" style="margin-top:.5rem;">
+        <li>«حارّ» إذا كانت أكبر من 30</li>
+        <li>«معتدل» بين 15 و30</li>
+        <li>«بارد» إذا كانت أقل من 15</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ماذا تنفّذ <code>else</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>كل الشروط</div><div class="opt" data-correct="true"><span class="key">ب</span>حين لا يتحقّق أي شرط سابق</div><div class="opt"><span class="key">ج</span>الشرط الأول</div><div class="opt"><span class="key">د</span>لا شيء</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الذي ينهي كل حالة في switch؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>stop</div><div class="opt" data-correct="true"><span class="key">ب</span>break</div><div class="opt"><span class="key">ج</span>end</div><div class="opt"><span class="key">د</span>return فقط</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>العامل الثلاثي مناسب لـ…</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>قرار بسيط من احتمالين</div><div class="opt"><span class="key">ب</span>حلقات طويلة</div><div class="opt"><span class="key">ج</span>تعريف الدوال</div><div class="opt"><span class="key">د</span>استيراد الملفات</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما ناتج <code>18 &gt;= 18 ? "نعم" : "لا"</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>"نعم"</div><div class="opt"><span class="key">ب</span>"لا"</div><div class="opt"><span class="key">ج</span>true</div><div class="opt"><span class="key">د</span>خطأ</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>لماذا نفضّل <code>===</code> داخل الشروط؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>أسرع</div><div class="opt" data-correct="true"><span class="key">ب</span>تقارن القيمة والنوع فتتجنّب المفاجآت</div><div class="opt"><span class="key">ج</span>أقصر كتابة</div><div class="opt"><span class="key">د</span>إلزامية</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 1</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — حين لا يتحقّق أي شرط سابق.</b> <span class="exp">«كل ما تبقّى».</span></div>
+    <div class="ans-item"><b>2) ب — break.</b> <span class="exp">يمنع التنفيذ من التسرّب للحالات التالية.</span></div>
+    <div class="ans-item"><b>3) أ — قرار بسيط من احتمالين.</b> <span class="exp">لا تُبالغ في تعشيقه.</span></div>
+    <div class="ans-item"><b>4) أ — "نعم".</b> <span class="exp">18 ≥ 18 صحيح، فيُختار الطرف الأول.</span></div>
+    <div class="ans-item"><b>5) ب — تقارن القيمة والنوع.</b> <span class="exp">تتجنّب التحويلات الضمنية.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>مدقّق قوة كلمة المرور</h3>
+      <p class="desc">اكتب منطقًا يصنّف كلمة المرور:</p>
+      <ul><li>«ضعيفة» إذا أقل من 6 أحرف</li><li>«متوسطة» بين 6 و10</li><li>«قوية» إذا أطول من 10</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/04-conditions/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/04-conditions/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/04-conditions/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/ifelse</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> if/else if/else تنفّذ أول شرط يتحقّق</li>
+      <li><span class="ck">✓</span> switch للمقارنة بقيمة واحدة وعدة احتمالات</li>
+      <li><span class="ck">✓</span> العامل الثلاثي لقرار بسيط في سطر</li>
+      <li><span class="ck">✓</span> لا تنسَ break، وفضّل === في الشروط</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>الحلقات: قوة التكرار</h4><p>كيف نجعل البرنامج يكرّر مهمة آلاف المرات دون أن نكتبها آلاف المرات.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 2.2 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 2 · الدرس 2</div>
+    <h1>الحلقات: قوة <span class="mark">التكرار</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>هل تكتب «مرحبًا» ألف مرة يدويًا؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">لديك قائمة بـ 500 منتج تريد عرضها. هل تكتب كود العرض 500 مرة؟ المحترف يكتبه <b>مرة واحدة</b> ويطلب من الحلقة تكراره. الحلقات هي <b>سرّ الكسل الذكي</b> في البرمجة.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🔁</span><p class="ctitle">الفكرة الجوهرية</p><p class="cbody">«كرّر هذه الكتلة من الكود <b>طالما</b> تحقّق شرط معيّن، أو <b>لكل</b> عنصر في مجموعة.»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">حلقة for</span>
+    <h2>العدّاد الكلاسيكي</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> for.js</p>
+        <pre><code class="language-javascript" data-trim>for (let i = 1; i &lt;= 5; i++) {
+  console.log("العنصر رقم " + i);
+}</code></pre>
+        <div class="console" style="margin-top:.5rem;font-size:.5em;"><span class="muted">&gt;</span> العنصر رقم 1<br><span class="muted">&gt;</span> العنصر رقم 2<br><span class="muted">&gt;</span> ... حتى 5</div>
+      </div>
+      <div>
+        <div class="walk">
+          <div class="row"><span class="ln">let i = 1</span><p class="ex"><b>البداية:</b> نقطة انطلاق العدّاد (مرة واحدة).</p></div>
+          <div class="row"><span class="ln">i &lt;= 5</span><p class="ex"><b>الشرط:</b> يُفحص قبل كل دورة. حين يصبح خطأً تتوقّف الحلقة.</p></div>
+          <div class="row"><span class="ln">i++</span><p class="ex"><b>الخطوة:</b> تزيد العدّاد بعد كل دورة. بدونها = حلقة لا نهائية!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">while و for…of</span>
+    <h2>حلقات لكل موقف</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> while.js</p>
+        <pre><code class="language-javascript" data-trim>// كرّر ما دام الشرط صحيحًا
+let fuel = 3;
+while (fuel &gt; 0) {
+  console.log("لفة أخرى");
+  fuel--;   // لا تنسَ تغيير الشرط!
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> for-of.js</p>
+        <pre><code class="language-javascript" data-trim>// الأنظف للمرور على مصفوفة
+const fruits = ["تفاح", "موز", "عنب"];
+
+for (const fruit of fruits) {
+  console.log(fruit);
+}</code></pre>
+      </div>
+    </div>
+    <div class="callout best" style="margin-top:.8rem;"><span class="cico">✅</span><p class="ctitle">متى أختار أيّها؟</p><p class="cbody"><code>for…of</code> للمرور على عناصر مصفوفة (الأوضح)، <code>for</code> حين تحتاج رقم العدّاد، <code>while</code> حين لا تعرف عدد التكرارات مسبقًا.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>الطريقة <span class="mark">الحديثة</span>: map · filter · reduce</h2>
+    <div class="compare">
+      <div class="col old">
+        <div class="hd">الطريقة القديمة (for يدوي)</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>const doubled = [];
+for (let i = 0; i &lt; nums.length; i++) {
+  doubled.push(nums[i] * 2);
+}</code></pre>
+        </div>
+      </div>
+      <div class="col new">
+        <div class="hd">الطريقة الحديثة (map)</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>const doubled = nums.map(n =&gt; n * 2);
+// أقصر · أوضح · بلا عدّاد يدوي</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="callout did" style="margin-top:.8rem;"><span class="cico">✨</span><p class="ctitle">هل تعلم؟</p><p class="cbody"><code>map</code> يحوّل كل عنصر، <code>filter</code> ينتقي عناصر بشرط، و<code>reduce</code> يدمج الكل في قيمة واحدة. هذه الثلاثية تختصر أغلب حلقاتك اليومية.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الثلاثية عمليًا</span>
+    <h2>مثال حقيقي: فاتورة متجر</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> cart.js</p>
+        <pre><code class="language-javascript" data-trim>const cart = [
+  { name: "قلم", price: 5 },
+  { name: "دفتر", price: 12 },
+  { name: "حقيبة", price: 60 },
+];
+
+// أسماء المنتجات فقط
+const names = cart.map(item =&gt; item.name);
+
+// المنتجات الغالية (أكثر من 10)
+const pricey = cart.filter(i =&gt; i.price &gt; 10);
+
+// الإجمالي
+const total = cart.reduce(
+  (sum, item) =&gt; sum + item.price, 0
+);
+console.log(total); // 77</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">.map(i =&gt; i.name)</span><p class="ex"><b>يحوّل</b> كل منتج إلى اسمه فقط → مصفوفة أسماء.</p></div>
+        <div class="row"><span class="ln">.filter(i =&gt; i.price &gt; 10)</span><p class="ex"><b>يُبقي</b> فقط ما تحقّق فيه الشرط → المنتجات الغالية.</p></div>
+        <div class="row"><span class="ln">.reduce((s,i)=&gt;s+i.price,0)</span><p class="ex"><b>يراكم</b> الأسعار في مجموع واحد يبدأ من 0.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء شائعة مع الحلقات</h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">♾️</span><p class="ctitle">الحلقة اللانهائية</p><p class="cbody">نسيان تغيير شرط <code>while</code> (مثل <code>fuel--</code>) يجمّد المتصفح. تأكّد دائمًا أن الشرط سيصبح خطأً يومًا ما.</p></div>
+      <div class="callout mistake"><span class="cico">🔢</span><p class="ctitle">خطأ الحدود (off-by-one)</p><p class="cbody"><code>&lt;=</code> بدل <code>&lt;</code> قد يجعلك تتجاوز آخر عنصر. راجع حدود العدّاد بعناية.</p></div>
+      <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">في React</p><p class="cbody"><code>map</code> هو الطريقة القياسية لعرض قائمة عناصر في الواجهة. من يتقنه هنا يكتب واجهات React بثقة.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="think"><span class="qm">؟</span><span>سؤال للتفكير: لو كان لديك مصفوفة بمليون عنصر وتريد مجموعها — أي أداة تختار ولماذا؟ وهل يهم الأداء؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>أي جزء في <code>for</code> يمنع الحلقة اللانهائية؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>البداية</div><div class="opt"><span class="key">ب</span>الشرط</div><div class="opt" data-correct="true"><span class="key">ج</span>الخطوة (i++)</div><div class="opt"><span class="key">د</span>الأقواس</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>أي دالة تنتقي عناصر بشرط؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>map</div><div class="opt" data-correct="true"><span class="key">ب</span>filter</div><div class="opt"><span class="key">ج</span>reduce</div><div class="opt"><span class="key">د</span>push</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>ما الأنسب للمرور على عناصر مصفوفة؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>switch</div><div class="opt" data-correct="true"><span class="key">ب</span>for…of</div><div class="opt"><span class="key">ج</span>if</div><div class="opt"><span class="key">د</span>ternary</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ماذا يفعل <code>reduce</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>يحوّل كل عنصر</div><div class="opt" data-correct="true"><span class="key">ب</span>يدمج الكل في قيمة واحدة</div><div class="opt"><span class="key">ج</span>يرتّب المصفوفة</div><div class="opt"><span class="key">د</span>يحذف عناصر</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما ناتج <code>[1,2,3].map(n =&gt; n*2)</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>[1,2,3]</div><div class="opt" data-correct="true"><span class="key">ب</span>[2,4,6]</div><div class="opt"><span class="key">ج</span>6</div><div class="opt"><span class="key">د</span>[1,4,9]</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 2</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ج — الخطوة (i++).</b> <span class="exp">تُقرّب العدّاد من إنهاء الشرط.</span></div>
+    <div class="ans-item"><b>2) ب — filter.</b> <span class="exp">يُبقي ما تحقّق فيه الشرط فقط.</span></div>
+    <div class="ans-item"><b>3) ب — for…of.</b> <span class="exp">الأوضح للمرور على العناصر.</span></div>
+    <div class="ans-item"><b>4) ب — يدمج الكل في قيمة واحدة.</b> <span class="exp">مثل المجموع أو الأكبر.</span></div>
+    <div class="ans-item"><b>5) ب — [2,4,6].</b> <span class="exp">map يضاعف كل عنصر وينتج مصفوفة جديدة.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>محلّل درجات الطلاب</h3>
+      <p class="desc">من مصفوفة درجات، احسب:</p>
+      <ul><li>المتوسط باستخدام reduce</li><li>عدد الناجحين (≥ 50) باستخدام filter</li><li>قائمة بالدرجات مضروبة في 1.1 (منحة) باستخدام map</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/05-loops/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/05-loops/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/05-loops/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/array-methods</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> for/while للتكرار بعدّاد أو بشرط</li>
+      <li><span class="ck">✓</span> for…of أنظف طريقة للمرور على مصفوفة</li>
+      <li><span class="ck">✓</span> map يحوّل · filter ينتقي · reduce يدمج</li>
+      <li><span class="ck">✓</span> احذر الحلقة اللانهائية وخطأ الحدود</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>الدوال والكائنات</h4><p>ننظّم الكود في وحدات قابلة لإعادة الاستخدام، ونبني «قائمة التسوّق».</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 2.3 ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 2 · الدرس 3</div>
+    <h1>الدوال <span class="mark">والكائنات</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>لماذا يكرّر الطبّاخ نفسه؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">الطبّاخ الماهر يكتب «الوصفة» مرة، ثم ينفّذها متى شاء بمكوّنات مختلفة. الدالة هي <b>وصفة كود</b>: تكتبها مرة، وتستدعيها كلما احتجتها بمدخلات جديدة. هكذا نتجنّب تكرار أنفسنا (مبدأ DRY).</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🍳</span><p class="ctitle">الفكرة</p><p class="cbody">الدالة تأخذ <b>مدخلات</b> (parameters)، تنفّذ منطقًا، وتُعيد <b>نتيجة</b> (return). صندوق أسود منظّم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تعريف واستدعاء</span>
+    <h2>من الوصفة إلى الطبق</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> function.js</p>
+        <pre><code class="language-javascript" data-trim>// نعرّف الوصفة مرة
+function greet(name) {
+  return `أهلاً يا ${name}!`;
+}
+
+// نستدعيها كلما شئنا
+console.log(greet("سارة")); // أهلاً يا سارة!
+console.log(greet("خالد")); // أهلاً يا خالد!</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">function greet(name)</span><p class="ex"><b>نعرّف</b> دالة اسمها greet تتوقّع مدخلًا واحدًا name.</p></div>
+        <div class="row"><span class="ln">return `...`</span><p class="ex"><b>تُعيد</b> القيمة للمستدعي. بلا return تُعيد الدالة undefined.</p></div>
+        <div class="row"><span class="ln">greet("سارة")</span><p class="ex"><b>نستدعيها</b> بقيمة فعلية. نفس الوصفة، مدخل مختلف، نتيجة مختلفة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>الدوال السهمية <span class="mark">(Arrow)</span></h2>
+    <div class="compare">
+      <div class="col old">
+        <div class="hd">التقليدية</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>function add(a, b) {
+  return a + b;
+}</code></pre>
+        </div>
+      </div>
+      <div class="col new">
+        <div class="hd">السهمية (الحديثة)</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>const add = (a, b) =&gt; a + b;
+// أقصر · شائعة في الكود الحديث</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="callout best" style="margin-top:.8rem;"><span class="cico">✅</span><p class="ctitle">متى تستخدم أيّها؟</p><p class="cbody">الدوال السهمية مثالية للدوال القصيرة وكوسيط لـ map/filter. التقليدية أوضح للدوال الكبيرة المسمّاة. كلاهما صحيح.</p></div>
+  </section>
+
+  <!-- Execution Context diagram -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تحت الغطاء</span>
+    <h2>ماذا يحدث عند استدعاء دالة؟</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سياق التنفيذ">
+        <defs><marker id="arrEC" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#A67C00"/></marker></defs>
+        <text x="240" y="34" text-anchor="middle" class="dg-t" font-size="16">Call Stack (مكدّس الاستدعاء)</text>
+        <rect x="70" y="50" width="340" height="230" rx="14" class="dg-box"/>
+        <rect x="100" y="210" width="280" height="46" rx="8" class="dg-box-y"/><text x="240" y="238" text-anchor="middle" class="dg-tm" font-size="13">Global Context</text>
+        <rect x="100" y="150" width="280" height="46" rx="8" class="dg-box-y"/><text x="240" y="178" text-anchor="middle" class="dg-tm" font-size="13">greet("سارة")</text>
+        <rect x="100" y="90" width="280" height="46" rx="8" fill="#fff" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/><text x="240" y="118" text-anchor="middle" class="dg-tm" font-size="13">يُنشأ سياق مؤقّت للدالة</text>
+        <!-- memory -->
+        <rect x="490" y="70" width="320" height="180" rx="14" class="dg-box-d"/>
+        <text x="650" y="100" text-anchor="middle" class="dg-t-w" font-size="15">ذاكرة الدالة (Scope)</text>
+        <text x="650" y="140" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="13">name = "سارة"</text>
+        <text x="650" y="172" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="13">return value</text>
+        <text x="650" y="212" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Tajawal" font-size="12">تُمحى عند انتهاء الدالة</text>
+        <line x1="385" y1="113" x2="485" y2="140" class="dg-arrow-y" marker-end="url(#arrEC)"/>
+      </svg>
+    </div>
+    <p class="lead" style="text-align:center;max-width:46ch;margin:.5rem auto 0;">كل استدعاء يُنشئ «سياقًا» بذاكرته الخاصة، يُوضع فوق المكدّس، ويُزال عند انتهائه. لهذا لا تتسرّب متغيّرات الدالة للخارج.</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الكائنات (Objects)</span>
+    <h2>تجميع البيانات المترابطة</h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:30ch;">بدل متغيّرات متفرّقة لاسم ومدينة وعمر، نجمعها في <span class="hl">كائن واحد</span> يمثّل «مستخدمًا» — أوضح وأقرب للواقع.</p>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> object.js</p>
+        <pre><code class="language-javascript" data-trim>const user = {
+  name: "منى",
+  city: "الرياض",
+  age: 28,
+  greet() {
+    return `مرحبًا، أنا ${this.name}`;
+  }
+};
+
+console.log(user.name);      // منى
+console.log(user.greet());   // مرحبًا، أنا منى</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>مزايا حديثة: <span class="mark">Destructuring</span> و Spread</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> destructuring.js</p>
+        <pre><code class="language-javascript" data-trim>const user = { name: "علي", city: "جدة" };
+
+// نستخرج الخصائص في متغيّرات
+const { name, city } = user;
+console.log(name); // علي</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> spread.js</p>
+        <pre><code class="language-javascript" data-trim>const base = { name: "علي", city: "جدة" };
+
+// ننسخ ونضيف دون تعديل الأصل
+const updated = { ...base, city: "مكة" };
+console.log(updated.city); // مكة</code></pre>
+      </div>
+    </div>
+    <div class="callout react" style="margin-top:.8rem;"><span class="cico">⚛️</span><p class="ctitle">في React والشركات</p><p class="cbody">Destructuring وSpread من أكثر الأدوات استخدامًا يوميًا في كود React الحديث لتمرير الخصائص وتحديث الحالة دون تغيير الأصل. إتقانها الآن استثمار مباشر.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء وأفضل ممارسات</h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان return</p><p class="cbody">دالة بلا <code>return</code> تُعيد <code>undefined</code>. إن كنت تتوقّع قيمة ولا تحصل عليها، تحقّق من return أولًا.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">دالة = مهمة واحدة</p><p class="cbody">اجعل كل دالة تفعل شيئًا واحدًا بوضوح، بأسماء وصفية مثل <code>calculateTotal</code>. هذا يجعل الكود سهل القراءة والاختبار.</p></div>
+      <div class="callout did"><span class="cico">🧩</span><p class="ctitle">هل تعلم؟</p><p class="cbody">الدوال في JavaScript «مواطنون من الدرجة الأولى»: يمكن تمريرها كوسائط وإرجاعها من دوال أخرى — أساس البرمجة الحديثة.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT: Shopping List ===== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">مشروع القسم 2</div>
+    <h1>🛒 <span style="color:var(--js-yellow)">قائمة التسوّق</span></h1>
+    <p class="sect-sub">نطبّق الدوال والمصفوفات والكائنات في تطبيق يدير عناصر ويحسب الإجمالي</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الخطة</span>
+    <h2>ماذا سيفعل التطبيق؟</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>إضافة</b> منتج باسمه وسعره إلى القائمة.</span></li>
+      <li><span class="b">2</span><span><b>حساب</b> الإجمالي تلقائيًا مع كل إضافة.</span></li>
+      <li><span class="b">3</span><span><b>عرض</b> المنتجات والإجمالي بشكل منظّم.</span></li>
+    </ul>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>منطق التطبيق</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> shopping.js</p>
+        <pre><code class="language-javascript" data-trim>let cart = [];
+
+function addItem(name, price) {
+  cart.push({ name, price });
+  render();
+}
+
+function getTotal() {
+  return cart.reduce(
+    (sum, item) =&gt; sum + item.price, 0
+  );
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> render.js</p>
+        <pre><code class="language-javascript" data-trim>function render() {
+  const list = cart
+    .map(i =&gt; `${i.name}: ${i.price} ر.س`)
+    .join(" | ");
+
+  console.log(list);
+  console.log("الإجمالي:", getTotal(), "ر.س");
+}
+
+addItem("خبز", 4);
+addItem("حليب", 7);   // الإجمالي: 11 ر.س</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>لماذا كتبنا كل جزء؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">let cart = []</span><p class="ex"><b>مصفوفة</b> فارغة تحفظ منتجاتنا. اخترنا let لأنها ستتغيّر بالإضافة.</p></div>
+      <div class="row"><span class="ln">cart.push({ name, price })</span><p class="ex"><b>نضيف</b> كائن منتج جديد. لاحظ الاختصار: <code>{name, price}</code> بدل <code>{name: name}</code>.</p></div>
+      <div class="row"><span class="ln">.reduce((sum,i)=&gt;sum+i.price,0)</span><p class="ex"><b>نجمع</b> الأسعار في قيمة واحدة — نفس أداة الحلقات الحديثة.</p></div>
+      <div class="row"><span class="ln">.map(...).join(" | ")</span><p class="ex"><b>نحوّل</b> كل منتج إلى نص، ثم <b>ندمج</b> النصوص بفاصل جميل للعرض.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="callout mistake"><span class="cico">🐞</span><p class="ctitle">ماذا لو نسينا استدعاء <code>render()</code>؟</p><p class="cbody">سيُضاف المنتج فعلًا للمصفوفة، لكن لن يتحدّث العرض. البيانات صحيحة والواجهة قديمة — من أشهر مصادر الحيرة للمبتدئ. القاعدة: <b>بعد كل تغيير للبيانات، أعد العرض.</b></p></div>
+    <div class="think" style="margin-top:.8rem;"><span class="qm">؟</span><span>كيف تضيف دالة <code>removeItem</code> لحذف منتج؟ تلميح: <code>filter</code> يمكنه إنشاء مصفوفة بلا العنصر المطلوب.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ماذا تُعيد دالة بلا <code>return</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>0</div><div class="opt"><span class="key">ب</span>null</div><div class="opt" data-correct="true"><span class="key">ج</span>undefined</div><div class="opt"><span class="key">د</span>خطأ</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الشكل السهمي لـ <code>function(x){return x*x}</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>x =&gt; x * x</div><div class="opt"><span class="key">ب</span>x -&gt; x * x</div><div class="opt"><span class="key">ج</span>=&gt; x * x</div><div class="opt"><span class="key">د</span>fn(x*x)</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>كيف نصل لخاصية name في كائن user؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>user.name</div><div class="opt"><span class="key">ب</span>user-&gt;name</div><div class="opt"><span class="key">ج</span>name(user)</div><div class="opt"><span class="key">د</span>user::name</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ماذا يفعل <code>const {name} = user</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>يحذف name</div><div class="opt" data-correct="true"><span class="key">ب</span>يستخرج name في متغيّر</div><div class="opt"><span class="key">ج</span>ينشئ كائنًا</div><div class="opt"><span class="key">د</span>خطأ صياغي</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما فائدة <code>{ ...base }</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>يحذف الكائن</div><div class="opt" data-correct="true"><span class="key">ب</span>ينسخ خصائصه في كائن جديد</div><div class="opt"><span class="key">ج</span>يطبعه</div><div class="opt"><span class="key">د</span>يرتّبه</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 3</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ج — undefined.</b> <span class="exp">لا قيمة صريحة تُعاد.</span></div>
+    <div class="ans-item"><b>2) أ — x =&gt; x * x.</b> <span class="exp">صيغة سهمية مختصرة بإرجاع ضمني.</span></div>
+    <div class="ans-item"><b>3) أ — user.name.</b> <span class="exp">نقطة للوصول لخصائص الكائن.</span></div>
+    <div class="ans-item"><b>4) ب — يستخرج name في متغيّر.</b> <span class="exp">هذا هو Destructuring.</span></div>
+    <div class="ans-item"><b>5) ب — ينسخ خصائصه.</b> <span class="exp">Spread ينسخ دون تعديل الأصل.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>طوّر قائمة التسوّق</h3>
+      <p class="desc">أضف ميزات احترافية:</p>
+      <ul><li>دالة <code>removeItem(name)</code> بـ filter</li><li>دالة <code>applyDiscount(percent)</code> بـ map</li><li>عرض أغلى منتج باستخدام reduce</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/06-functions/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/06-functions/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/06-functions/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/function-basics</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص القسم الثاني</span>
+    <h2>أهم النقاط</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> الشروط تمنح البرنامج القدرة على اتخاذ القرار</li>
+      <li><span class="ck">✓</span> الحلقات تكرّر المهام بذكاء (map/filter/reduce)</li>
+      <li><span class="ck">✓</span> الدوال وصفات قابلة لإعادة الاستخدام (DRY)</li>
+      <li><span class="ck">✓</span> الكائنات تجمع البيانات المترابطة</li>
+      <li><span class="ck">✓</span> بنينا «قائمة التسوّق» بمنطق كامل</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">القسم القادم</span><h4>التعامل مع الويب: DOM وأحداث ونماذج</h4><p>ننتقل من الـ Console إلى الصفحة الحقيقية — نتحكّم بالعناصر ونستجيب للمستخدم.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================  القسم 3 — التعامل مع الويب  =================== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">03 / 04</div>
+    <h1>التعامل مع <span style="color:var(--js-yellow)">الويب</span></h1>
+    <p class="sect-sub">من الكود في الـ Console إلى التحكّم بالصفحة الحقيقية</p>
+    <div class="lessons"><span>1 · DOM</span><span>2 · الأحداث</span><span>3 · النماذج والتخزين</span></div>
+  </section>
+
+  <!-- ---------- Lesson 3.1 DOM ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 3 · الدرس 1</div>
+    <h1>الـ <span class="mark">DOM</span>: جسر بين الكود والصفحة</h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>كيف يرى JavaScript صفحتك؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">حين يقرأ المتصفح ملف HTML، لا يتركه نصًّا. بل يبنيه على شكل <b>شجرة عائلية</b> من العناصر: صفحة فيها body، وbody فيه عناوين وفقرات وأزرار. هذه الشجرة اسمها <b>DOM</b> — ومن خلالها يلمس JavaScript كل عنصر.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🌳</span><p class="ctitle">DOM باختصار</p><p class="cbody">Document Object Model = تمثيل حيّ لصفحتك في الذاكرة، يمكن لـ JS قراءته وتعديله فيتغيّر ما تراه فورًا.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOM tree diagram -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">البنية الشجرية</span>
+    <h2>شجرة الـ DOM</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شجرة DOM">
+        <defs><marker id="arrDom" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><circle cx="5" cy="5" r="3" fill="#111"/></marker></defs>
+        <g stroke="#111" stroke-width="2.5">
+          <line x1="430" y1="70" x2="430" y2="120"/>
+          <line x1="430" y1="145" x2="230" y2="185"/>
+          <line x1="430" y1="145" x2="630" y2="185"/>
+          <line x1="230" y1="210" x2="150" y2="255"/>
+          <line x1="230" y1="210" x2="310" y2="255"/>
+          <line x1="630" y1="210" x2="630" y2="255"/>
+        </g>
+        <g>
+          <rect x="360" y="40" width="140" height="34" rx="8" class="dg-box-d"/><text x="430" y="63" text-anchor="middle" class="dg-t-w" font-size="13">document</text>
+          <rect x="370" y="118" width="120" height="34" rx="8" class="dg-box-y"/><text x="430" y="141" text-anchor="middle" class="dg-tm" font-size="13">&lt;html&gt;</text>
+          <rect x="170" y="183" width="120" height="34" rx="8" class="dg-box"/><text x="230" y="206" text-anchor="middle" class="dg-tm" font-size="13">&lt;head&gt;</text>
+          <rect x="570" y="183" width="120" height="34" rx="8" class="dg-box"/><text x="630" y="206" text-anchor="middle" class="dg-tm" font-size="13">&lt;body&gt;</text>
+          <rect x="95" y="253" width="110" height="34" rx="8" class="dg-box"/><text x="150" y="276" text-anchor="middle" class="dg-tm" font-size="12">&lt;title&gt;</text>
+          <rect x="255" y="253" width="110" height="34" rx="8" class="dg-box"/><text x="310" y="276" text-anchor="middle" class="dg-tm" font-size="12">&lt;meta&gt;</text>
+          <rect x="560" y="253" width="140" height="34" rx="8" class="dg-box-y"/><text x="630" y="276" text-anchor="middle" class="dg-tm" font-size="12">&lt;h1&gt; &lt;button&gt;</text>
+        </g>
+        <text x="430" y="315" text-anchor="middle" class="dg-tm" font-size="12" fill="#6B7280">كل صندوق = «عنصر» يمكن لـ JS الوصول إليه وتعديله</text>
+      </svg>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الوصول للعناصر</span>
+    <h2>كيف نمسك بعنصر؟</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> select.js</p>
+        <pre><code class="language-javascript" data-trim>// بالمعرّف id
+const title = document.getElementById("title");
+
+// بمُحدّد CSS (الأكثر مرونة)
+const btn = document.querySelector(".btn");
+
+// كل العناصر المطابقة
+const items = document.querySelectorAll("li");</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">getElementById("title")</span><p class="ex"><b>يمسك</b> عنصرًا واحدًا بمعرّفه. الأسرع والأوضح للعناصر الفريدة.</p></div>
+        <div class="row"><span class="ln">querySelector(".btn")</span><p class="ex"><b>يمسك</b> أول عنصر يطابق مُحدّد CSS — نفس صيغة CSS التي تعرفها.</p></div>
+        <div class="row"><span class="ln">querySelectorAll("li")</span><p class="ex"><b>يمسك</b> كل العناصر المطابقة كقائمة نمرّ عليها بحلقة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">التعديل</span>
+    <h2>نغيّر المحتوى والمظهر</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> modify.js</p>
+        <pre><code class="language-javascript" data-trim>const title = document.querySelector("h1");
+
+// النص
+title.textContent = "عنوان جديد";
+
+// النمط
+title.style.color = "crimson";
+
+// الأصناف (الأفضل)
+title.classList.add("active");</code></pre>
+      </div>
+      <div class="callout-stack">
+        <div class="callout best"><span class="cico">✅</span><p class="ctitle">فضّل classList على style</p><p class="cbody">بدل كتابة أنماط مباشرة، أضف/أزل أصنافًا معرّفة في CSS. يفصل المظهر عن المنطق ويبقي الكود نظيفًا.</p></div>
+        <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">textContent مقابل innerHTML</p><p class="cbody"><code>innerHTML</code> يفسّر الوسوم وقد يفتح ثغرات أمنية مع مدخلات المستخدم. استخدم <code>textContent</code> للنص العادي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>ننشئ عنصرًا ونضيفه للصفحة</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> create.js</p>
+        <pre><code class="language-javascript" data-trim>const list = document.querySelector("#list");
+
+// 1) ننشئ عنصرًا جديدًا
+const li = document.createElement("li");
+
+// 2) نضع محتواه
+li.textContent = "عنصر جديد";
+
+// 3) نلحقه بالصفحة
+list.appendChild(li);</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">createElement("li")</span><p class="ex"><b>يصنع</b> عنصرًا في الذاكرة — لم يظهر بعد على الشاشة.</p></div>
+        <div class="row"><span class="ln">li.textContent = ...</span><p class="ex"><b>يملأ</b> العنصر بالمحتوى قبل إضافته.</p></div>
+        <div class="row"><span class="ln">list.appendChild(li)</span><p class="ex"><b>يُلحق</b> العنصر بالشجرة — الآن فقط يظهر للمستخدم.</p></div>
+      </div>
+    </div>
+    <div class="think" style="margin-top:.7rem;"><span class="qm">؟</span><span>لماذا لا يظهر العنصر قبل <code>appendChild</code>؟ وأين «يعيش» حتى تلك اللحظة؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">كيف يتعامل React مع DOM؟</p><p class="cbody">في React لا تلمس DOM يدويًا غالبًا؛ تصف <b>ما تريد</b> ويتكفّل React بتحديث DOM بكفاءة عبر «DOM افتراضي». لكن فهم DOM الحقيقي هنا هو ما يجعل سلوك React مفهومًا لا سحرًا.</p></div>
+    <div class="callout company" style="margin-top:.8rem;"><span class="cico">🏢</span><p class="ctitle">في الشركات</p><p class="cbody">حتى في المشاريع الكبيرة، مهام مثل إظهار/إخفاء عنصر أو تحديث نص تعتمد على نفس مبادئ DOM. إنها مهارة أساسية لا غنى عنها.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ماذا يعني DOM؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>لغة تصميم</div><div class="opt" data-correct="true"><span class="key">ب</span>تمثيل شجري للصفحة في الذاكرة</div><div class="opt"><span class="key">ج</span>خادم ويب</div><div class="opt"><span class="key">د</span>قاعدة بيانات</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>أي أمر يمسك أول عنصر بمُحدّد CSS؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>getElementById</div><div class="opt" data-correct="true"><span class="key">ب</span>querySelector</div><div class="opt"><span class="key">ج</span>createElement</div><div class="opt"><span class="key">د</span>appendChild</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>أي خاصية آمن استخدامها لنصّ عادي؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>innerHTML</div><div class="opt" data-correct="true"><span class="key">ب</span>textContent</div><div class="opt"><span class="key">ج</span>outerHTML</div><div class="opt"><span class="key">د</span>value</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما الأمر الذي يُظهر عنصرًا جديدًا فعليًا؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>createElement</div><div class="opt" data-correct="true"><span class="key">ب</span>appendChild</div><div class="opt"><span class="key">ج</span>querySelector</div><div class="opt"><span class="key">د</span>textContent</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>لماذا نفضّل classList على style المباشر؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>أسرع تنفيذًا</div><div class="opt" data-correct="true"><span class="key">ب</span>يفصل المظهر عن المنطق</div><div class="opt"><span class="key">ج</span>إلزامي</div><div class="opt"><span class="key">د</span>يعمل فقط في Chrome</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 1</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — تمثيل شجري للصفحة.</b> <span class="exp">يمكن لـ JS قراءته وتعديله.</span></div>
+    <div class="ans-item"><b>2) ب — querySelector.</b> <span class="exp">بمرونة صيغة CSS.</span></div>
+    <div class="ans-item"><b>3) ب — textContent.</b> <span class="exp">لا يفسّر الوسوم فأأمن.</span></div>
+    <div class="ans-item"><b>4) ب — appendChild.</b> <span class="exp">يُلحق العنصر بالشجرة فيظهر.</span></div>
+    <div class="ans-item"><b>5) ب — يفصل المظهر عن المنطق.</b> <span class="exp">كود أنظف وأسهل صيانة.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>مبدّل الثيم (Dark Mode)</h3>
+      <p class="desc">اصنع زرًّا يبدّل مظهر الصفحة:</p>
+      <ul><li>عند الضغط، أضف/أزل صنف <code>dark</code> على body</li><li>عرّف ألوان الوضع الداكن في CSS</li><li>استخدم <code>classList.toggle</code></li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/07-dom/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/07-dom/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/07-dom/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>developer.mozilla.org/DOM</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> DOM شجرة حيّة تمثّل صفحتك</li>
+      <li><span class="ck">✓</span> querySelector/getElementById للوصول للعناصر</li>
+      <li><span class="ck">✓</span> textContent · classList لتعديل المحتوى والمظهر</li>
+      <li><span class="ck">✓</span> createElement + appendChild لبناء عناصر جديدة</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>الأحداث: جعل الصفحة تتفاعل</h4><p>كيف نستمع لنقرات المستخدم وكتابته ونستجيب لها لحظيًا.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 3.2 Events ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 3 · الدرس 2</div>
+    <h1>الأحداث: جعل الصفحة <span class="mark">تتفاعل</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>الصفحة تنتظر… إشارتك</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">تخيّل نادلًا يقف منتبهًا: ما إن ترفع يدك حتى يأتي. الأحداث كذلك — كودك «يستمع» لأفعال المستخدم (نقر، كتابة، تمرير)، وحين تقع، <b>يستجيب فورًا</b>. هذا ما يحوّل صفحة جامدة إلى تطبيق حيّ.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">👂</span><p class="ctitle">الفكرة</p><p class="cbody">«استمع لحدث معيّن على عنصر معيّن، ونفّذ دالة عند وقوعه.» هذا نمط كل تفاعل على الويب.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">addEventListener</span>
+    <h2>نستمع… ونستجيب</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> events.js</p>
+        <pre><code class="language-javascript" data-trim>const btn = document.querySelector("#save");
+
+btn.addEventListener("click", (event) =&gt; {
+  console.log("تم الضغط!");
+  console.log(event.target); // العنصر المصدر
+});</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">addEventListener("click", fn)</span><p class="ex"><b>يربط</b> دالة بحدث النقر. تعمل الدالة كلما نُقر الزر.</p></div>
+        <div class="row"><span class="ln">(event) =&gt; { ... }</span><p class="ex"><b>الدالة</b> تستقبل كائن الحدث الذي يحمل تفاصيله.</p></div>
+        <div class="row"><span class="ln">event.target</span><p class="ex"><b>يشير</b> للعنصر الذي أطلق الحدث — مفيد جدًا مع القوائم.</p></div>
+      </div>
+    </div>
+    <div class="callout did" style="margin-top:.6rem;"><span class="cico">🎛️</span><p class="ctitle">أحداث شائعة</p><p class="cbody"><code>click</code> للنقر، <code>input</code> للكتابة، <code>submit</code> للنماذج، <code>keydown</code> للوحة المفاتيح، <code>mouseover</code> للتحويم.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">نمط احترافي</span>
+    <h2>تفويض الأحداث <span class="mark">(Delegation)</span></h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:30ch;">بدل ربط مستمع لكل عنصر في قائمة (قد تكون بالمئات)، نربط <span class="hl">مستمعًا واحدًا</span> على الأب، ونعرف العنصر المقصود من <code>event.target</code>. أنظف وأسرع — ويعمل حتى مع عناصر تُضاف لاحقًا.</p>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> delegation.js</p>
+        <pre><code class="language-javascript" data-trim>const list = document.querySelector("#todos");
+
+list.addEventListener("click", (e) =&gt; {
+  if (e.target.classList.contains("del")) {
+    e.target.closest("li").remove();
+  }
+});</code></pre>
+      </div>
+    </div>
+    <div class="think" style="margin-top:.6rem;"><span class="qm">؟</span><span>لو أضفت عنصرًا جديدًا للقائمة بعد تحميل الصفحة، لماذا يعمل زر الحذف فيه دون كود إضافي مع التفويض؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء · أفضل ممارسات · React</h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان preventDefault في النماذج</p><p class="cbody">حدث <code>submit</code> يعيد تحميل الصفحة افتراضيًا. نستدعي <code>event.preventDefault()</code> لإيقاف ذلك ومعالجة البيانات بأنفسنا.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">افصل الدالة عن الربط</p><p class="cbody">اكتب الدالة باسم واضح ثم مرّرها: <code>btn.addEventListener("click", handleSave)</code>. أسهل للقراءة وإعادة الاستخدام.</p></div>
+      <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">في React</p><p class="cbody">تكتب <code>onClick={handleSave}</code> مباشرة في العنصر. الفكرة ذاتها: حدث → دالة. فهمك هنا ينقلك بسلاسة.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>أي أمر يربط دالة بحدث؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>onEvent</div><div class="opt" data-correct="true"><span class="key">ب</span>addEventListener</div><div class="opt"><span class="key">ج</span>listen</div><div class="opt"><span class="key">د</span>bind</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الذي يشير للعنصر مصدر الحدث؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>event.value</div><div class="opt" data-correct="true"><span class="key">ب</span>event.target</div><div class="opt"><span class="key">ج</span>event.name</div><div class="opt"><span class="key">د</span>event.id</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>ما الحدث المناسب للكتابة في حقل؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>click</div><div class="opt" data-correct="true"><span class="key">ب</span>input</div><div class="opt"><span class="key">ج</span>hover</div><div class="opt"><span class="key">د</span>load</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما فائدة <code>preventDefault()</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>يحذف العنصر</div><div class="opt" data-correct="true"><span class="key">ب</span>يمنع السلوك الافتراضي (كإعادة التحميل)</div><div class="opt"><span class="key">ج</span>يوقف الكود</div><div class="opt"><span class="key">د</span>يخفي الحدث</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ميزة تفويض الأحداث الأساسية؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>ألوان أجمل</div><div class="opt" data-correct="true"><span class="key">ب</span>مستمع واحد يخدم عناصر كثيرة ومتجدّدة</div><div class="opt"><span class="key">ج</span>أسرع كتابة فقط</div><div class="opt"><span class="key">د</span>يمنع الأخطاء</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 2</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — addEventListener.</b> <span class="exp">الطريقة القياسية لربط الأحداث.</span></div>
+    <div class="ans-item"><b>2) ب — event.target.</b> <span class="exp">العنصر الذي أطلق الحدث.</span></div>
+    <div class="ans-item"><b>3) ب — input.</b> <span class="exp">يقع مع كل تغيير في الحقل.</span></div>
+    <div class="ans-item"><b>4) ب — يمنع السلوك الافتراضي.</b> <span class="exp">مثل إعادة تحميل النموذج.</span></div>
+    <div class="ans-item"><b>5) ب — مستمع واحد لعناصر متجدّدة.</b> <span class="exp">أنظف وأكفأ.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>عدّاد تفاعلي</h3>
+      <p class="desc">اصنع عدّادًا بثلاثة أزرار:</p>
+      <ul><li>«+» يزيد، «−» ينقص، «إعادة» يصفّر</li><li>حدّث الرقم في الصفحة عبر textContent</li><li>امنع النزول تحت الصفر</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/08-events/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/08-events/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/08-events/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/introduction-browser-events</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> addEventListener يربط دالة بحدث</li>
+      <li><span class="ck">✓</span> event.target يكشف العنصر المصدر</li>
+      <li><span class="ck">✓</span> التفويض: مستمع واحد لعناصر كثيرة</li>
+      <li><span class="ck">✓</span> preventDefault يوقف السلوك الافتراضي</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>النماذج والتخزين المحلي</h4><p>نجمع مدخلات المستخدم ونحفظها بشكل دائم، ثم نبني تطبيق المهام Todo.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 3.3 Forms + Storage ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 3 · الدرس 3</div>
+    <h1>النماذج <span class="mark">والتخزين المحلي</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>لماذا يختفي كل شيء عند التحديث؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">تكتب مهامك في التطبيق، تحدّث الصفحة… فتختفي كلها! السبب أن المتغيّرات تعيش في الذاكرة المؤقتة. لنحفظ البيانات <b>بشكل دائم</b> نحتاج مخزنًا لا يُمحى بالتحديث: <b>localStorage</b>.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">💾</span><p class="ctitle">الفكرة</p><p class="cbody">النموذج يجمع المدخلات، وlocalStorage يحفظها في المتصفح فتبقى حتى بعد الإغلاق.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">قراءة النماذج</span>
+    <h2>نلتقط ما يكتبه المستخدم</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> form.js</p>
+        <pre><code class="language-javascript" data-trim>const form = document.querySelector("#form");
+const input = document.querySelector("#task");
+
+form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();          // أوقف إعادة التحميل
+  const value = input.value.trim();
+  if (value === "") return;    // تحقّق من الفراغ
+  console.log("مهمة:", value);
+  input.value = "";            // فرّغ الحقل
+});</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">e.preventDefault()</span><p class="ex"><b>يمنع</b> إعادة تحميل الصفحة عند الإرسال.</p></div>
+        <div class="row"><span class="ln">input.value.trim()</span><p class="ex"><b>يقرأ</b> القيمة ويحذف الفراغات الزائدة من الطرفين.</p></div>
+        <div class="row"><span class="ln">if (value === "") return</span><p class="ex"><b>يتحقّق</b> من عدم إضافة مهمة فارغة — خطوة أساسية.</p></div>
+        <div class="row"><span class="ln">input.value = ""</span><p class="ex"><b>يفرّغ</b> الحقل ليكون جاهزًا للمدخل التالي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- localStorage flow diagram -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">كيف يعمل التخزين؟</span>
+    <h2>تدفّق Local Storage</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تدفّق التخزين المحلي">
+        <defs><marker id="arrLS" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#A67C00"/></marker></defs>
+        <rect x="30" y="90" width="180" height="70" rx="12" class="dg-box"/><text x="120" y="120" text-anchor="middle" class="dg-t" font-size="14">بيانات التطبيق</text><text x="120" y="142" text-anchor="middle" class="dg-tm" font-size="11">مصفوفة/كائن</text>
+        <rect x="290" y="90" width="180" height="70" rx="12" class="dg-box-y"/><text x="380" y="118" text-anchor="middle" class="dg-tm" font-size="12">JSON.stringify</text><text x="380" y="140" text-anchor="middle" class="dg-tm" font-size="11">كائن → نص</text>
+        <rect x="550" y="90" width="200" height="70" rx="12" class="dg-box-d"/><text x="650" y="120" text-anchor="middle" class="dg-t-w" font-size="14">localStorage</text><text x="650" y="142" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="11">setItem / getItem</text>
+        <line x1="215" y1="125" x2="285" y2="125" class="dg-arrow-y" marker-end="url(#arrLS)"/>
+        <line x1="475" y1="125" x2="545" y2="125" class="dg-arrow-y" marker-end="url(#arrLS)"/>
+        <text x="380" y="70" text-anchor="middle" class="dg-tm" font-size="11" fill="#6B7280">حفظ ←</text>
+        <path d="M550 175 Q 380 215 215 175" class="dg-arrow-y" fill="none" marker-end="url(#arrLS)"/>
+        <text x="380" y="212" text-anchor="middle" class="dg-tm" font-size="11" fill="#6B7280">استرجاع (JSON.parse) →</text>
+      </svg>
+    </div>
+    <p class="lead" style="text-align:center;max-width:48ch;margin:.4rem auto 0;">localStorage يخزّن <b>نصوصًا فقط</b>. لذا نحوّل بياناتنا إلى نص بـ <code>JSON.stringify</code> عند الحفظ، ونعيدها لكائن بـ <code>JSON.parse</code> عند القراءة.</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">حفظ واسترجاع</span>
+    <h2>أوامر التخزين الأربعة</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> storage.js</p>
+        <pre><code class="language-javascript" data-trim>// حفظ (نحوّل لكائن → نص)
+localStorage.setItem("tasks",
+  JSON.stringify(tasks));
+
+// استرجاع (نص → كائن)
+const saved = JSON.parse(
+  localStorage.getItem("tasks")
+) || [];
+
+// حذف عنصر / مسح الكل
+localStorage.removeItem("tasks");
+localStorage.clear();</code></pre>
+      </div>
+      <div class="callout-stack">
+        <div class="callout best"><span class="cico">✅</span><p class="ctitle">القيمة الافتراضية <code>|| []</code></p><p class="cbody">عند أول تشغيل لا توجد بيانات فيُعيد <code>null</code>. نضع <code>|| []</code> لنبدأ بمصفوفة فارغة بدل خطأ.</p></div>
+        <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان stringify/parse</p><p class="cbody">حفظ كائن مباشرة يخزّن النص <code>[object Object]</code> عديم الفائدة. التحويل خطوة إلزامية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT: Todo App ===== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">مشروع القسم 3</div>
+    <h1>✅ <span style="color:var(--js-yellow)">تطبيق المهام</span></h1>
+    <p class="sect-sub">DOM + أحداث + نماذج + تخزين دائم — أول تطبيق حقيقي متكامل تبنيه</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الخطة</span>
+    <h2>مكوّنات التطبيق</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span><b>إضافة</b> مهمة من نموذج، مع منع الفراغ.</span></li>
+      <li><span class="b">2</span><span><b>عرض</b> المهام في قائمة مع زر حذف لكلٍّ.</span></li>
+      <li><span class="b">3</span><span><b>حفظ</b> تلقائي في localStorage واستعادة عند الفتح.</span></li>
+    </ul>
+    <div class="mini-flow" style="margin-top:.9rem;">
+      <span class="node y">نموذج</span><span class="ar">→</span><span class="node">مصفوفة</span><span class="ar">→</span><span class="node">عرض</span><span class="ar">→</span><span class="node d">تخزين</span>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>قلب التطبيق</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> app.js — الحالة والحفظ</p>
+        <pre><code class="language-javascript" data-trim>let tasks = JSON.parse(
+  localStorage.getItem("tasks")
+) || [];
+
+function save() {
+  localStorage.setItem("tasks",
+    JSON.stringify(tasks));
+}
+
+function addTask(text) {
+  tasks.push({ text, done: false });
+  save();
+  render();
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> app.js — العرض</p>
+        <pre><code class="language-javascript" data-trim>function render() {
+  list.innerHTML = "";
+  tasks.forEach((t, index) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = t.text;
+
+    const del = document.createElement("button");
+    del.textContent = "🗑";
+    del.onclick = () =&gt; {
+      tasks.splice(index, 1);
+      save(); render();
+    };
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>لماذا هذه البنية؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">tasks = JSON.parse(...) || []</span><p class="ex"><b>نستعيد</b> المهام المحفوظة عند الفتح، أو نبدأ بمصفوفة فارغة.</p></div>
+      <div class="row"><span class="ln">save()</span><p class="ex"><b>دالة واحدة</b> مسؤولة عن الحفظ — نستدعيها بعد أي تغيير. مبدأ «مصدر واحد للحقيقة».</p></div>
+      <div class="row"><span class="ln">list.innerHTML = ""</span><p class="ex"><b>نمسح</b> العرض القديم قبل إعادة الرسم لتجنّب التكرار.</p></div>
+      <div class="row"><span class="ln">tasks.splice(index, 1)</span><p class="ex"><b>نحذف</b> المهمة من المصفوفة، ثم نحفظ ونعيد العرض — الواجهة تتبع البيانات دائمًا.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="callout mistake"><span class="cico">🐞</span><p class="ctitle">ماذا لو نسينا <code>save()</code> بعد الحذف؟</p><p class="cbody">ستختفي المهمة من الشاشة، لكنها ستعود عند التحديث لأن التخزين لم يُحدَّث. القاعدة الذهبية: <b>أي تغيير على البيانات يتبعه save() ثم render()</b>.</p></div>
+    <div class="callout company" style="margin-top:.7rem;"><span class="cico">🏢</span><p class="ctitle">في الشركات</p><p class="cbody">هذا النمط (حالة → حفظ → عرض) هو جوهر تطبيقات الواجهة الكبرى. غيّرنا فقط مكان التخزين لاحقًا (خادم/قاعدة بيانات)، لكن الفكرة واحدة.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ماذا يخزّن localStorage؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>كائنات مباشرة</div><div class="opt" data-correct="true"><span class="key">ب</span>نصوصًا فقط</div><div class="opt"><span class="key">ج</span>صورًا</div><div class="opt"><span class="key">د</span>دوالًا</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الذي يحوّل كائنًا إلى نص للحفظ؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>JSON.parse</div><div class="opt" data-correct="true"><span class="key">ب</span>JSON.stringify</div><div class="opt"><span class="key">ج</span>toString</div><div class="opt"><span class="key">د</span>save</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>لماذا نضيف <code>|| []</code> عند الاسترجاع؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>للسرعة</div><div class="opt" data-correct="true"><span class="key">ب</span>قيمة افتراضية عند غياب البيانات</div><div class="opt"><span class="key">ج</span>لترتيبها</div><div class="opt"><span class="key">د</span>بلا سبب</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 3</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما الذي يمنع إعادة تحميل الصفحة عند إرسال نموذج؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>stopReload()</div><div class="opt" data-correct="true"><span class="key">ب</span>preventDefault()</div><div class="opt"><span class="key">ج</span>return false فقط</div><div class="opt"><span class="key">د</span>clear()</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>متى نستدعي <code>save()</code>؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>مرة واحدة في البداية</div><div class="opt" data-correct="true"><span class="key">ب</span>بعد أي تغيير على البيانات</div><div class="opt"><span class="key">ج</span>عند إغلاق الصفحة فقط</div><div class="opt"><span class="key">د</span>لا حاجة له</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 3</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — نصوصًا فقط.</b> <span class="exp">لذا نحوّل بـ JSON.</span></div>
+    <div class="ans-item"><b>2) ب — JSON.stringify.</b> <span class="exp">كائن → نص للحفظ.</span></div>
+    <div class="ans-item"><b>3) ب — قيمة افتراضية.</b> <span class="exp">نتفادى null في أول تشغيل.</span></div>
+    <div class="ans-item"><b>4) ب — preventDefault().</b> <span class="exp">يوقف السلوك الافتراضي للنموذج.</span></div>
+    <div class="ans-item"><b>5) ب — بعد أي تغيير.</b> <span class="exp">لتبقى البيانات المحفوظة محدّثة.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>طوّر تطبيق المهام</h3>
+      <p class="desc">ارفعه لمستوى احترافي:</p>
+      <ul><li>خاصية «تمّت» بالنقر (خط فوق النص + حفظ الحالة)</li><li>عدّاد للمهام المتبقية</li><li>زر «حذف المكتملة»</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/09-forms/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/09-forms/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/09-forms/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>developer.mozilla.org/Web_Storage_API</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص القسم الثالث</span>
+    <h2>أهم النقاط</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> DOM يمنحنا التحكّم الكامل بالصفحة</li>
+      <li><span class="ck">✓</span> الأحداث تجعلها تتفاعل مع المستخدم</li>
+      <li><span class="ck">✓</span> النماذج تجمع المدخلات مع التحقّق منها</li>
+      <li><span class="ck">✓</span> localStorage يحفظ البيانات بشكل دائم عبر JSON</li>
+      <li><span class="ck">✓</span> بنينا تطبيق مهام كاملًا: حالة → حفظ → عرض</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">القسم القادم</span><h4>JavaScript الحديثة: غير المتزامن وFetch API</h4><p>نتعلّم كيف يتعامل التطبيق مع الإنترنت ويجلب بيانات حقيقية دون تجميد الصفحة.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================  القسم 4 — JavaScript الحديثة  =================== -->
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">04 / 04</div>
+    <h1>JavaScript <span style="color:var(--js-yellow)">الحديثة</span></h1>
+    <p class="sect-sub">التعامل مع الزمن والإنترنت — حيث تصبح تطبيقاتك حقيقية</p>
+    <div class="lessons"><span>1 · غير المتزامن</span><span>2 · Fetch API</span><span>3 · المشروع النهائي</span></div>
+  </section>
+
+  <!-- ---------- Lesson 4.1 Async ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 4 · الدرس 1</div>
+    <h1>البرمجة <span class="mark">غير المتزامنة</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>لماذا لا يتجمّد التطبيق أثناء التحميل؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">حين تطلب بيانات من الإنترنت، قد تصل بعد ثوانٍ. لو انتظر البرنامج واقفًا، لتجمّدت الصفحة بالكامل. الحل: يقول JavaScript «<b>ابدأ الطلب، وتابع عملك، وحين تصل النتيجة سأخبرك</b>». هذه هي البرمجة غير المتزامنة.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">⏳</span><p class="ctitle">الفكرة</p><p class="cbody">JavaScript «أحادية الخيط» — تنفّذ أمرًا واحدًا في كل لحظة. لذا تُسلّم المهام البطيئة للمتصفح وتتابع، ثم تستأنف حين تجهز.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call stack + Event Loop diagram -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الآلية</span>
+    <h2>Call Stack · Web APIs · Event Loop</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="حلقة الأحداث">
+        <defs><marker id="arrEL" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#A67C00"/></marker></defs>
+        <rect x="40" y="50" width="220" height="200" rx="12" class="dg-box"/><text x="150" y="78" text-anchor="middle" class="dg-t" font-size="14">Call Stack</text>
+        <rect x="70" y="150" width="160" height="36" rx="6" class="dg-box-y"/><text x="150" y="174" text-anchor="middle" class="dg-tm" font-size="12">الكود الحالي</text>
+        <rect x="70" y="200" width="160" height="36" rx="6" class="dg-box-y"/><text x="150" y="224" text-anchor="middle" class="dg-tm" font-size="12">main()</text>
+        <rect x="330" y="50" width="220" height="120" rx="12" class="dg-box-d"/><text x="440" y="78" text-anchor="middle" class="dg-t-w" font-size="14">Web APIs</text><text x="440" y="108" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="11">setTimeout</text><text x="440" y="132" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="11">fetch</text>
+        <rect x="330" y="205" width="220" height="55" rx="12" class="dg-box"/><text x="440" y="230" text-anchor="middle" class="dg-t" font-size="13">Callback Queue</text><text x="440" y="250" text-anchor="middle" class="dg-tm" font-size="11">مهام جاهزة تنتظر</text>
+        <circle cx="700" cy="150" r="66" fill="none" stroke="#A67C00" stroke-width="3" stroke-dasharray="6 5"/><text x="700" y="145" text-anchor="middle" class="dg-t" font-size="14">Event</text><text x="700" y="165" text-anchor="middle" class="dg-t" font-size="14">Loop</text>
+        <line x1="262" y1="168" x2="326" y2="120" class="dg-arrow-y" marker-end="url(#arrEL)"/>
+        <line x1="552" y1="232" x2="636" y2="180" class="dg-arrow-y" marker-end="url(#arrEL)"/>
+        <line x1="636" y1="120" x2="262" y2="150" class="dg-arrow-y" marker-end="url(#arrEL)"/>
+      </svg>
+    </div>
+    <p class="lead" style="text-align:center;max-width:50ch;margin:.3rem auto 0;">المهام البطيئة تذهب لـ Web APIs، وحين تجهز تنتظر في الطابور، و«حلقة الأحداث» تعيدها للمكدّس حين يفرغ. لهذا لا تتجمّد الصفحة.</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">الوعود (Promises)</span>
+    <h2>وعد بنتيجة… لاحقًا</h2>
+    <div class="split">
+      <div>
+        <p class="lead" style="max-width:30ch;">الـ Promise كإيصال استلام: تطلب طعامًا فتأخذ إيصالًا يَعِدُك بالنتيجة. إما أن <span class="hl">ينجح</span> (يصل الطعام) أو <span class="hl">يفشل</span> (نفد المخزون). نتعامل مع الحالتين.</p>
+      </div>
+      <div>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="حالات الوعد">
+            <defs><marker id="arrPF" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#A67C00"/></marker></defs>
+            <rect x="120" y="20" width="150" height="46" rx="10" class="dg-box-y"/><text x="195" y="48" text-anchor="middle" class="dg-tm" font-size="12">pending (منتظر)</text>
+            <rect x="20" y="140" width="150" height="46" rx="10" class="dg-box"/><text x="95" y="162" text-anchor="middle" class="dg-tm" font-size="11" fill="#1e8449">fulfilled ✓</text><text x="95" y="178" text-anchor="middle" class="dg-tm" font-size="10">then()</text>
+            <rect x="215" y="140" width="150" height="46" rx="10" class="dg-box"/><text x="290" y="162" text-anchor="middle" class="dg-tm" font-size="11" fill="#c0392b">rejected ✕</text><text x="290" y="178" text-anchor="middle" class="dg-tm" font-size="10">catch()</text>
+            <line x1="170" y1="66" x2="105" y2="136" class="dg-arrow-y" marker-end="url(#arrPF)"/>
+            <line x1="220" y1="66" x2="285" y2="136" class="dg-arrow-y" marker-end="url(#arrPF)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>من <span class="mark">then</span> إلى <span class="mark">async/await</span></h2>
+    <div class="compare">
+      <div class="col old">
+        <div class="hd">then/catch (سلاسل)</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>getUser()
+  .then(user =&gt; getPosts(user))
+  .then(posts =&gt; show(posts))
+  .catch(err =&gt; console.log(err));</code></pre>
+        </div>
+      </div>
+      <div class="col new">
+        <div class="hd">async/await (الأوضح)</div>
+        <div class="bd">
+<pre style="margin:0;box-shadow:none;"><code class="language-javascript" data-trim>async function load() {
+  try {
+    const user = await getUser();
+    const posts = await getPosts(user);
+    show(posts);
+  } catch (err) { console.log(err); }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="callout did" style="margin-top:.7rem;"><span class="cico">✨</span><p class="ctitle">هل تعلم؟</p><p class="cbody"><code>async/await</code> ليست بديلًا للوعود، بل طريقة ألطف لكتابتها. تجعل الكود غير المتزامن يبدو متسلسلًا مقروءًا كأنه متزامن.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>تشريح async/await</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">async function load()</span><p class="ex"><b>تُعلن</b> أن الدالة غير متزامنة، فتُعيد وعدًا وتسمح باستخدام await بداخلها.</p></div>
+      <div class="row"><span class="ln">await getUser()</span><p class="ex"><b>ينتظر</b> اكتمال الوعد ويعطيك نتيجته مباشرة — دون تجميد بقية الصفحة.</p></div>
+      <div class="row"><span class="ln">try { ... } catch (err)</span><p class="ex"><b>يلتقط</b> أي فشل بشكل نظيف بدل انهيار البرنامج. لا تنسَه أبدًا مع الشبكة.</p></div>
+    </div>
+    <div class="think" style="margin-top:.6rem;"><span class="qm">؟</span><span>ماذا يحدث لو نسيت كلمة <code>await</code> أمام دالة تُعيد وعدًا؟ ماذا ستطبع لو استخدمت النتيجة مباشرة؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء · أفضل ممارسات · React</h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">نسيان await</p><p class="cbody">ستحصل على «وعد» (Promise) بدل القيمة، فتظهر <code>[object Promise]</code> أو <code>undefined</code>. تأكّد من await أمام كل عملية غير متزامنة.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">غلّف دائمًا بـ try/catch</p><p class="cbody">الشبكة تفشل أحيانًا (انقطاع، خطأ خادم). المعالجة الأنيقة للأخطاء تفرّق التطبيق الاحترافي عن الهاوي.</p></div>
+      <div class="callout react"><span class="cico">⚛️</span><p class="ctitle">في React</p><p class="cbody">جلب البيانات غير المتزامن هو نمط يومي في React (داخل useEffect غالبًا). ما تتعلمه هنا هو الأساس المباشر لذلك.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>لماذا نحتاج البرمجة غير المتزامنة؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>لتسريع المعالج</div><div class="opt" data-correct="true"><span class="key">ب</span>كي لا تتجمّد الصفحة أثناء المهام البطيئة</div><div class="opt"><span class="key">ج</span>لتقليل الكود</div><div class="opt"><span class="key">د</span>لتلوين النص</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما حالات الـ Promise؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>pending · fulfilled · rejected</div><div class="opt"><span class="key">ب</span>start · stop · end</div><div class="opt"><span class="key">ج</span>true · false</div><div class="opt"><span class="key">د</span>open · close</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>ما الذي ننتظر به نتيجة وعد داخل async؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>wait</div><div class="opt" data-correct="true"><span class="key">ب</span>await</div><div class="opt"><span class="key">ج</span>then فقط</div><div class="opt"><span class="key">د</span>pause</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 1</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما الذي يلتقط الأخطاء مع async/await؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>if/else</div><div class="opt" data-correct="true"><span class="key">ب</span>try/catch</div><div class="opt"><span class="key">ج</span>switch</div><div class="opt"><span class="key">د</span>for</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما الذي يعيد ترتيب المهام الجاهزة إلى المكدّس؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>Compiler</div><div class="opt" data-correct="true"><span class="key">ب</span>Event Loop</div><div class="opt"><span class="key">ج</span>Garbage Collector</div><div class="opt"><span class="key">د</span>DOM</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 1</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — كي لا تتجمّد الصفحة.</b> <span class="exp">تُسلّم المهام البطيئة وتتابع.</span></div>
+    <div class="ans-item"><b>2) أ — pending/fulfilled/rejected.</b> <span class="exp">منتظر ثم نجاح أو فشل.</span></div>
+    <div class="ans-item"><b>3) ب — await.</b> <span class="exp">تنتظر النتيجة داخل دالة async.</span></div>
+    <div class="ans-item"><b>4) ب — try/catch.</b> <span class="exp">المعالجة الأنيقة للأخطاء.</span></div>
+    <div class="ans-item"><b>5) ب — Event Loop.</b> <span class="exp">تنقل المهام الجاهزة حين يفرغ المكدّس.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>محاكاة تحميل</h3>
+      <p class="desc">اكتب دالة async تحاكي جلب بيانات:</p>
+      <ul><li>استخدم <code style="color:#F7DF1E">setTimeout</code> داخل Promise لتأخير ثانيتين</li><li>اعرض «جارٍ التحميل…» ثم النتيجة</li><li>عالج حالة الفشل بـ try/catch</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/10-async/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/10-async/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/10-async/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>javascript.info/async-await</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> JS أحادية الخيط، فتُسلّم المهام البطيئة وتتابع</li>
+      <li><span class="ck">✓</span> Event Loop يعيد المهام الجاهزة للمكدّس</li>
+      <li><span class="ck">✓</span> Promise: pending ثم fulfilled أو rejected</li>
+      <li><span class="ck">✓</span> async/await أوضح صيغة، مع try/catch للأخطاء</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>Fetch API: التحدّث مع الإنترنت</h4><p>نجلب بيانات حقيقية من خوادم بعيدة ونعرضها في تطبيقنا.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 4.2 Fetch API ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 4 · الدرس 2</div>
+    <h1>Fetch API: التحدّث مع <span class="mark">الإنترنت</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="microkicker">القصة</span>
+    <h2>من أين تأتي بيانات التطبيقات؟</h2>
+    <div class="split">
+      <div>
+        <p class="story-quote">حين تفتح تطبيق طقس، لا تُكتب درجات الحرارة داخله. بل يذهب التطبيق إلى <b>خادم بعيد</b>، يطلب البيانات، فتعود إليه. Fetch هو الأداة التي تُجري هذه «المكالمة» عبر الإنترنت وتعيد لك الرد.</p>
+      </div>
+      <div>
+        <div class="callout tip"><span class="cico">🌐</span><p class="ctitle">API باختصار</p><p class="cbody">واجهة يوفّرها خادم لتطلب منه بيانات بصيغة متّفق عليها — غالبًا <b>JSON</b>. أنت ترسل عنوانًا، فيرد ببيانات.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- fetch flow diagram -->
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">تدفّق الطلب</span>
+    <h2>رحلة طلب Fetch</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 880 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تدفّق fetch">
+        <defs><marker id="arrFF" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#A67C00"/></marker></defs>
+        <rect x="30" y="90" width="170" height="70" rx="12" class="dg-box-y"/><text x="115" y="120" text-anchor="middle" class="dg-t" font-size="14">تطبيقك</text><text x="115" y="142" text-anchor="middle" class="dg-tm" font-size="11">fetch(url)</text>
+        <rect x="355" y="90" width="170" height="70" rx="12" class="dg-box-d"/><text x="440" y="120" text-anchor="middle" class="dg-t-w" font-size="14">الخادم / API</text><text x="440" y="142" text-anchor="middle" fill="#9ee493" font-family="JetBrains Mono" font-size="11">يعالج الطلب</text>
+        <rect x="680" y="90" width="170" height="70" rx="12" class="dg-box"/><text x="765" y="120" text-anchor="middle" class="dg-t" font-size="14">JSON</text><text x="765" y="142" text-anchor="middle" class="dg-tm" font-size="11">بيانات الرد</text>
+        <line x1="205" y1="112" x2="350" y2="112" class="dg-arrow-y" marker-end="url(#arrFF)"/><text x="277" y="100" text-anchor="middle" class="dg-tm" font-size="11" fill="#6B7280">request →</text>
+        <line x1="525" y1="138" x2="675" y2="138" class="dg-arrow-y" marker-end="url(#arrFF)"/><text x="600" y="128" text-anchor="middle" class="dg-tm" font-size="11" fill="#6B7280">response →</text>
+        <path d="M680 180 Q 440 220 205 145" class="dg-arrow-y" fill="none" marker-end="url(#arrFF)"/><text x="440" y="215" text-anchor="middle" class="dg-tm" font-size="11" fill="#6B7280">res.json() → نعرضها في الصفحة</text>
+      </svg>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>أول طلب Fetch حقيقي</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> fetch.js</p>
+        <pre><code class="language-javascript" data-trim>async function getUser() {
+  try {
+    const res = await fetch(
+      "https://api.example.com/users/1"
+    );
+    if (!res.ok) {
+      throw new Error("فشل الطلب: " + res.status);
+    }
+    const data = await res.json();
+    console.log(data.name);
+  } catch (err) {
+    console.log("خطأ:", err.message);
+  }
+}</code></pre>
+      </div>
+      <div class="walk">
+        <div class="row"><span class="ln">await fetch(url)</span><p class="ex"><b>يرسل</b> الطلب وينتظر الرد (كائن Response خام).</p></div>
+        <div class="row"><span class="ln">if (!res.ok)</span><p class="ex"><b>يتحقّق</b> من نجاح الطلب. fetch لا يرمي خطأً عند 404! يجب فحص ok بنفسك.</p></div>
+        <div class="row"><span class="ln">await res.json()</span><p class="ex"><b>يحوّل</b> الرد إلى كائن JavaScript جاهز للاستخدام.</p></div>
+        <div class="row"><span class="ln">catch (err)</span><p class="ex"><b>يلتقط</b> أخطاء الشبكة أو الرمي اليدوي بأمان.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">أنواع الطلبات</span>
+    <h2>GET · POST · PUT · DELETE</h2>
+    <div class="split">
+      <div>
+        <div class="obj-grid" style="grid-template-columns:1fr;">
+          <div class="obj-item"><span class="num">GET</span><p><strong>قراءة</strong> بيانات (الافتراضي). «أعطني قائمة الأفلام».</p></div>
+          <div class="obj-item"><span class="num">POST</span><p><strong>إنشاء</strong> عنصر جديد. «أضف هذا المستخدم».</p></div>
+          <div class="obj-item"><span class="num">PUT</span><p><strong>تعديل</strong> عنصر موجود. «حدّث هذا المنتج».</p></div>
+          <div class="obj-item"><span class="num">DEL</span><p><strong>حذف</strong> عنصر. «احذف هذه المهمة».</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> post.js</p>
+        <pre><code class="language-javascript" data-trim>await fetch(url, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    name: "منتج جديد",
+    price: 50
+  })
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <h2>أخطاء · أفضل ممارسات · الشركات</h2>
+    <div class="callout-stack">
+      <div class="callout mistake"><span class="cico">⚠️</span><p class="ctitle">افتراض أن fetch يفشل عند الخطأ</p><p class="cbody">fetch ينجح حتى مع 404 و500! يجب فحص <code>res.ok</code> يدويًا ورمي خطأ عند الحاجة — خطأ شائع جدًا.</p></div>
+      <div class="callout best"><span class="cico">✅</span><p class="ctitle">أظهر حالات التحميل والخطأ</p><p class="cbody">التطبيق الاحترافي يعرض «جارٍ التحميل…» أثناء الانتظار، ورسالة واضحة عند الفشل — لا شاشة فارغة.</p></div>
+      <div class="callout company"><span class="cico">🏢</span><p class="ctitle">في الشركات</p><p class="cbody">كل تطبيق حقيقي تقريبًا يتحدّث مع APIs. إتقان fetch ومعالجة الأخطاء وحالات التحميل مهارة مطلوبة في كل مقابلة عمل.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="think"><span class="qm">؟</span><span>سؤال للتفكير: لماذا نفصل استدعاءات الـ API في ملف مستقل (مثل <code>api.js</code>) بدل نثرها في كل مكان؟ كيف يسهّل ذلك الصيانة؟</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>ما صيغة البيانات الأشهر في الـ APIs؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>XML</div><div class="opt" data-correct="true"><span class="key">ب</span>JSON</div><div class="opt"><span class="key">ج</span>CSV</div><div class="opt"><span class="key">د</span>PDF</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الذي يحوّل الرد إلى كائن JS؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>res.text()</div><div class="opt" data-correct="true"><span class="key">ب</span>res.json()</div><div class="opt"><span class="key">ج</span>res.parse()</div><div class="opt"><span class="key">د</span>res.data()</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>أي method لإنشاء عنصر جديد؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>GET</div><div class="opt" data-correct="true"><span class="key">ب</span>POST</div><div class="opt"><span class="key">ج</span>DELETE</div><div class="opt"><span class="key">د</span>READ</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · الدرس 2</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ماذا نفحص للتأكد من نجاح الطلب؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>res.success</div><div class="opt" data-correct="true"><span class="key">ب</span>res.ok</div><div class="opt"><span class="key">ج</span>res.done</div><div class="opt"><span class="key">د</span>res.valid</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما method قراءة البيانات (الافتراضي)؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>GET</div><div class="opt"><span class="key">ب</span>PUT</div><div class="opt"><span class="key">ج</span>POST</div><div class="opt"><span class="key">د</span>PATCH</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · الدرس 2</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — JSON.</b> <span class="exp">صيغة نصية خفيفة يفهمها الطرفان.</span></div>
+    <div class="ans-item"><b>2) ب — res.json().</b> <span class="exp">تحوّل الرد لكائن قابل للاستخدام.</span></div>
+    <div class="ans-item"><b>3) ب — POST.</b> <span class="exp">لإنشاء عنصر جديد على الخادم.</span></div>
+    <div class="ans-item"><b>4) ب — res.ok.</b> <span class="exp">fetch لا يفشل تلقائيًا عند 404/500.</span></div>
+    <div class="ans-item"><b>5) أ — GET.</b> <span class="exp">الطريقة الافتراضية للقراءة.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">CODING CHALLENGE</span><h3>جالب النكات</h3>
+      <p class="desc">استخدم API عامًّا مجانيًا:</p>
+      <ul><li>اجلب نكتة عشوائية عند الضغط على زر</li><li>اعرض «جارٍ التحميل…» أثناء الطلب</li><li>عالج الفشل برسالة لطيفة</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر الدرس</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/11-fetch/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/11-fetch/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/11-fetch/homework</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Resources</h4><p>developer.mozilla.org/Fetch_API</p></div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ملخص الدرس</span>
+    <h2>ما رسّخناه اليوم</h2>
+    <ul class="summary-list">
+      <li><span class="ck">✓</span> Fetch يطلب بيانات من خوادم بعيدة</li>
+      <li><span class="ck">✓</span> res.json() يحوّل الرد لكائن قابل للاستخدام</li>
+      <li><span class="ck">✓</span> افحص res.ok — fetch لا يفشل تلقائيًا</li>
+      <li><span class="ck">✓</span> GET/POST/PUT/DELETE لعمليات البيانات</li>
+    </ul>
+    <div class="nextup" style="margin-top:1.1rem;">
+      <span class="arw">←</span>
+      <div><span class="lbl">NEXT LESSON</span><h4>المشروع النهائي: Movie Explorer</h4><p>نجمع كل ما تعلّمناه في تطبيق احترافي كامل يبحث عن الأفلام ويعرضها.</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- Lesson 4.3 Final Project ---------- -->
+  <section data-background-color="#FAFAF8" class="lesson-title">
+    <div class="kicker">القسم 4 · الدرس 3</div>
+    <h1>المشروع <span class="mark">النهائي</span></h1>
+    <div class="rule"></div>
+  </section>
+
+  <section data-background-color="#111111" class="section-divider dark">
+    <div class="sect-num">مشروع القسم 4 · الختام</div>
+    <h1>🎬 <span style="color:var(--js-yellow)">Movie Explorer</span></h1>
+    <p class="sect-sub">تطبيق كامل: بحث حقيقي عن الأفلام عبر Fetch API — يجمع كل مهارات الدورة</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">ماذا سنبني؟</span>
+    <h2>المزايا الكاملة</h2>
+    <div class="feature-chips">
+      <span>بحث حيّ</span><span>بطاقات أفلام</span><span>Fetch API</span><span>حالة تحميل</span>
+      <span>معالجة أخطاء</span><span>الوضع الداكن</span><span>المفضّلة</span><span>تخزين محلي</span><span>تصميم متجاوب</span>
+    </div>
+    <p class="lead" style="margin:1.1rem auto 0;max-width:46ch;">هذا ليس تمرينًا — بل تطبيق حقيقي يستحق مكانه في معرض أعمالك (Portfolio). يجمع DOM، الأحداث، الدوال، async/await، Fetch، وlocalStorage في مكان واحد.</p>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">المعمارية</span>
+    <h2>نقسّم الكود إلى وحدات</h2>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="num">api</span><p><strong>api.js</strong> — كل استدعاءات Fetch في مكان واحد (جلب الأفلام).</p></div>
+      <div class="obj-item"><span class="num">ui</span><p><strong>ui.js</strong> — رسم البطاقات وحالات التحميل والخطأ في DOM.</p></div>
+      <div class="obj-item"><span class="num">store</span><p><strong>store.js</strong> — إدارة المفضّلة وحفظها في localStorage.</p></div>
+      <div class="obj-item"><span class="num">app</span><p><strong>app.js</strong> — يربط الكل: يستمع للأحداث وينسّق العمل.</p></div>
+    </div>
+    <div class="callout best" style="margin-top:.8rem;"><span class="cico">✅</span><p class="ctitle">لماذا نفصل؟</p><p class="cbody">فصل المسؤوليات يجعل كل ملف صغيرًا ومفهومًا وسهل التعديل — نفس مبدأ عمل الفرق في الشركات.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>طبقة الـ API والتخزين</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> api.js</p>
+        <pre><code class="language-javascript" data-trim>const KEY = "YOUR_API_KEY";
+
+export async function searchMovies(query) {
+  const url =
+    `https://api.example.com/?s=${query}&amp;apikey=${KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("تعذّر الاتصال");
+  const data = await res.json();
+  return data.results || [];
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> store.js</p>
+        <pre><code class="language-javascript" data-trim>let favorites = JSON.parse(
+  localStorage.getItem("favs")
+) || [];
+
+export function toggleFav(movie) {
+  const exists = favorites
+    .find(m =&gt; m.id === movie.id);
+  favorites = exists
+    ? favorites.filter(m =&gt; m.id !== movie.id)
+    : [...favorites, movie];
+  localStorage.setItem("favs",
+    JSON.stringify(favorites));
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="livetag">LIVE CODING</span>
+    <h2>طبقة العرض والربط</h2>
+    <div class="split">
+      <div>
+        <p class="code-label"><span class="dot"></span> ui.js</p>
+        <pre><code class="language-javascript" data-trim>export function showLoading() {
+  grid.innerHTML = "&lt;p&gt;جارٍ التحميل…&lt;/p&gt;";
+}
+export function showError(msg) {
+  grid.innerHTML = `&lt;p class="err"&gt;${msg}&lt;/p&gt;`;
+}
+export function renderMovies(movies) {
+  grid.innerHTML = movies.map(m =&gt; `
+    &lt;div class="card"&gt;
+      &lt;img src="${m.poster}" alt="${m.title}"&gt;
+      &lt;h3&gt;${m.title}&lt;/h3&gt;
+    &lt;/div&gt;`).join("");
+}</code></pre>
+      </div>
+      <div>
+        <p class="code-label"><span class="dot"></span> app.js</p>
+        <pre><code class="language-javascript" data-trim>import { searchMovies } from "./api.js";
+import * as ui from "./ui.js";
+
+form.addEventListener("submit", async (e) =&gt; {
+  e.preventDefault();
+  ui.showLoading();
+  try {
+    const movies = await searchMovies(input.value);
+    ui.renderMovies(movies);
+  } catch (err) {
+    ui.showError(err.message);
+  }
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">شرح سطرًا بسطر</span>
+    <h2>كيف تتعاون الوحدات؟</h2>
+    <div class="walk">
+      <div class="row"><span class="ln">e.preventDefault()</span><p class="ex"><b>يوقف</b> إعادة تحميل الصفحة عند إرسال نموذج البحث.</p></div>
+      <div class="row"><span class="ln">ui.showLoading()</span><p class="ex"><b>يعرض</b> حالة الانتظار فورًا — تجربة مستخدم محترمة.</p></div>
+      <div class="row"><span class="ln">await searchMovies(input.value)</span><p class="ex"><b>يطلب</b> الأفلام من طبقة الـ API وينتظر النتيجة.</p></div>
+      <div class="row"><span class="ln">ui.renderMovies(movies)</span><p class="ex"><b>يرسم</b> البطاقات في DOM باستخدام map — نفس أدوات القسم الثاني.</p></div>
+      <div class="row"><span class="ln">catch → ui.showError</span><p class="ex"><b>يعرض</b> رسالة خطأ لطيفة بدل شاشة فارغة عند فشل الشبكة.</p></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="callout mistake"><span class="cico">🐞</span><p class="ctitle">ماذا لو حذفنا <code>ui.showLoading()</code>؟</p><p class="cbody">سيرى المستخدم شاشة جامدة لثوانٍ دون معرفة إن كان التطبيق يعمل. حالات التحميل ليست رفاهية — بل جزء من الاحتراف.</p></div>
+    <div class="callout react" style="margin-top:.7rem;"><span class="cico">⚛️</span><p class="ctitle">الجسر إلى React</p><p class="cbody">هذه البنية بالضبط (بيانات → حالة → عرض، مع تحميل وخطأ) هي ما تفعله في React يوميًا. أنت الآن جاهز للانتقال إليها بثقة.</p></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · المشروع</span><h3 style="margin:0;">اختبر فهمك (1 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">1</span><span>لماذا نفصل api.js عن ui.js؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>للألوان</div><div class="opt" data-correct="true"><span class="key">ب</span>فصل المسؤوليات وسهولة الصيانة</div><div class="opt"><span class="key">ج</span>للسرعة فقط</div><div class="opt"><span class="key">د</span>بلا سبب</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">2</span><span>ما الذي يعرض بطاقات الأفلام؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>reduce</div><div class="opt" data-correct="true"><span class="key">ب</span>map + innerHTML</div><div class="opt"><span class="key">ج</span>filter</div><div class="opt"><span class="key">د</span>splice</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">3</span><span>أين تُحفظ المفضّلة لتبقى بعد التحديث؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>متغيّر عادي</div><div class="opt" data-correct="true"><span class="key">ب</span>localStorage</div><div class="opt"><span class="key">ج</span>الـ Console</div><div class="opt"><span class="key">د</span>لا تُحفظ</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="quiz-head"><span class="badge">QUIZ · المشروع</span><h3 style="margin:0;">اختبر فهمك (2 من 2)</h3></div>
+    <div class="quiz-q"><div class="q"><span class="qn">4</span><span>ما الذي يوقف إعادة تحميل نموذج البحث؟</span></div>
+      <div class="quiz-opts"><div class="opt" data-correct="true"><span class="key">أ</span>e.preventDefault()</div><div class="opt"><span class="key">ب</span>e.stop()</div><div class="opt"><span class="key">ج</span>return true</div><div class="opt"><span class="key">د</span>reload()</div></div>
+    </div>
+    <div class="quiz-q"><div class="q"><span class="qn">5</span><span>ما الذي يجعل تجربة الانتظار محترفة؟</span></div>
+      <div class="quiz-opts"><div class="opt"><span class="key">أ</span>تجاهل الانتظار</div><div class="opt" data-correct="true"><span class="key">ب</span>عرض حالة تحميل وأخطاء واضحة</div><div class="opt"><span class="key">ج</span>ألوان زاهية</div><div class="opt"><span class="key">د</span>خط كبير</div></div>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="answers-slide">
+    <span class="eyebrow">الحلول · المشروع</span>
+    <h2>الإجابات مع الشرح</h2>
+    <div class="ans-item"><b>1) ب — فصل المسؤوليات.</b> <span class="exp">كل ملف صغير ومفهوم وسهل التعديل.</span></div>
+    <div class="ans-item"><b>2) ب — map + innerHTML.</b> <span class="exp">نحوّل البيانات إلى بطاقات ونعرضها.</span></div>
+    <div class="ans-item"><b>3) ب — localStorage.</b> <span class="exp">تخزين دائم عبر JSON.</span></div>
+    <div class="ans-item"><b>4) أ — e.preventDefault().</b> <span class="exp">يوقف السلوك الافتراضي للنموذج.</span></div>
+    <div class="ans-item"><b>5) ب — حالات تحميل وأخطاء واضحة.</b> <span class="exp">تجربة مستخدم محترمة.</span></div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <div class="challenge"><span class="tag">FINAL CHALLENGE</span><h3>أطلق نسختك الخاصة</h3>
+      <p class="desc">اجعل Movie Explorer مشروعك أنت:</p>
+      <ul><li>أضف صفحة تفاصيل لكل فيلم عند النقر</li><li>أضف ترقيم صفحات (Pagination) للنتائج</li><li>أضف مبدّل الوضع الداكن مع حفظ التفضيل</li><li>انشره على الإنترنت (GitHub Pages) وأضِفه لمعرض أعمالك</li></ul>
+    </div>
+  </section>
+
+  <section data-background-color="#FAFAF8">
+    <span class="eyebrow">مصادر المشروع</span>
+    <h2>ملفات ومصادر · GitHub</h2>
+    <div class="gh-grid">
+      <div class="gh-card"><span class="gh-ic">▶</span><div><h4>Starter Code</h4><p>github.com/js-course/12-movie-explorer/starter</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✓</span><div><h4>Solution Code</h4><p>github.com/js-course/12-movie-explorer/solution</p></div></div>
+      <div class="gh-card"><span class="gh-ic">✎</span><div><h4>Homework</h4><p>github.com/js-course/12-movie-explorer/extend</p></div></div>
+      <div class="gh-card"><span class="gh-ic">☆</span><div><h4>Free APIs</h4><p>github.com/public-apis/public-apis</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===================  CLOSING  =================== -->
+  <section data-background-color="#F7DF1E">
+    <div style="text-align:center;">
+      <div class="js-mark" style="margin:0 auto 1rem;font-size:2.4rem;width:1.9em;height:1.9em;align-items:flex-end;justify-content:center;padding-bottom:.12em;transform:rotate(-3deg);">JS</div>
+      <h1 style="font-size:2.4em;">🎉 مبروك… أكملت الرحلة!</h1>
+      <p class="lead" style="max-width:40ch;margin:.6rem auto 0;color:#111;font-weight:600;">بدأت من «ما هي JavaScript؟» ووصلت إلى بناء تطبيق كامل يتحدّث مع الإنترنت. لم تعد مبتدئًا — أصبحت من يكتب الكود، لا من يقرؤه فقط.</p>
+    </div>
+  </section>
+
+  <section data-background-color="#111111" class="dark">
+    <span class="eyebrow">إلى أين بعد الآن؟</span>
+    <h2 style="color:#fff;">طريقك للاحتراف</h2>
+    <ul class="reasons">
+      <li><span class="b">1</span><span style="color:rgba(255,255,255,.85);"><b style="color:#F7DF1E;">أتقن ES6+ بعمق:</b> modules، وdestructuring المتقدّم، وoptional chaining.</span></li>
+      <li><span class="b">2</span><span style="color:rgba(255,255,255,.85);"><b style="color:#F7DF1E;">تعلّم React:</b> أنت الآن جاهز — كل أساساتها بنيناها هنا.</span></li>
+      <li><span class="b">3</span><span style="color:rgba(255,255,255,.85);"><b style="color:#F7DF1E;">اكتشف Node.js:</b> استخدم نفس اللغة لبناء الخوادم والـ APIs.</span></li>
+      <li><span class="b">4</span><span style="color:rgba(255,255,255,.85);"><b style="color:#F7DF1E;">ابنِ معرض أعمال:</b> انشر مشاريعك الأربعة على GitHub — إنها بطاقتك للعمل.</span></li>
+    </ul>
+  </section>
+
+  <section data-background-color="#FAFAF8" class="cover">
+    <div class="js-mark">JS</div>
+    <h1 style="font-size:2.2em;">شكرًا لك 🙏</h1>
+    <p class="subtitle">الآن دورك: افتح المحرّر، وابنِ شيئًا يفخر به مستقبلك</p>
+    <div class="meta">
+      <span>4 أقسام</span><span>12 درسًا</span><span>4 مشاريع</span><span>رحلة <b>ساعتين</b></span>
+    </div>
+    <p style="font-family:var(--font-display);font-weight:800;font-size:.5em;color:var(--slate);margin:1rem auto 0;">مقدَّمة من <b style="color:var(--amber-deep);">هاش بلس</b></p>
+  </section>
+
+</div>
+</div>
+
+<!-- Reveal.js scripts -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/zoom/zoom.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
